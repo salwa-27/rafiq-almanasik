@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>إتمام الشعيرة</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+
+    min-height:100vh;
+
+    font-family:
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(255,250,240,.90),
+            rgba(246,238,218,.92)
+        ),
+        url("background.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    color:#075f50;
+}
+
+
+/* =========================
+   الصندوق
+========================= */
+
+.finish-box{
+
+    width:min(850px,90%);
+
+    background:
+        rgba(255,255,255,.94);
+
+    border:
+        2px solid #d5b56c;
+
+    border-radius:35px;
+
+    padding:
+        clamp(30px,5vw,60px);
+
+    text-align:center;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,0,0,.15);
+}
+
+
+/* =========================
+   رسالة الإتمام
+========================= */
+
+.complete-title{
+
+    font-size:
+        clamp(32px,5vw,55px);
+
+    color:#075f50;
+
+    margin-bottom:20px;
+}
+
+
+/* =========================
+   مكبر العنوان
+========================= */
+
+.title-sound{
+
+    width:60px;
+    height:60px;
+
+    margin:
+        0 auto 35px;
+
+    border:
+        3px solid #c89d4c;
+
+    border-radius:50%;
+
+    background:white;
+
+    font-size:27px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:
+        0 4px 12px
+        rgba(0,0,0,.13);
+}
+
+
+/* =========================
+   السؤال
+========================= */
+
+.question{
+
+    font-size:
+        clamp(25px,4vw,40px);
+
+    font-weight:bold;
+
+    margin-bottom:15px;
+}
+
+
+/* مكبر السؤال */
+
+.question-sound{
+
+    width:55px;
+    height:55px;
+
+    margin:
+        0 auto 35px;
+
+    border:
+        2px solid #c89d4c;
+
+    border-radius:50%;
+
+    background:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+}
+
+
+/* =========================
+   نعم ولا
+========================= */
+
+.answers{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:
+        clamp(30px,8vw,100px);
+}
+
+
+.answer-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+
+.answer-button{
+
+    min-width:
+        clamp(130px,18vw,190px);
+
+    padding:
+        16px 35px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#075f50;
+
+    color:white;
+
+    font-size:
+        clamp(23px,3vw,32px);
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,0,0,.15);
+}
+
+
+.answer-button:hover{
+
+    background:#064b40;
+
+    transform:scale(1.03);
+}
+
+
+/* =========================
+   المكبر تحت نعم ولا
+========================= */
+
+.answer-sound{
+
+    width:58px;
+    height:58px;
+
+    border:
+        3px solid #c89d4c;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:#075f50;
+
+    font-size:26px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    box-shadow:
+        0 4px 12px
+        rgba(0,0,0,.13);
+}
+
+
+.answer-sound:hover,
+.title-sound:hover,
+.question-sound:hover{
+
+    background:#075f50;
+
+    color:white;
+}
+
+
+/* =========================
+   الجوال
+========================= */
+
+@media(max-width:600px){
+
+    .finish-box{
+
+        width:92%;
+
+        padding:
+            35px 20px;
+    }
+
+
+    .answers{
+
+        gap:25px;
+    }
+
+
+    .answer-button{
+
+        min-width:115px;
+
+        padding:
+            14px 25px;
+    }
+
+}
+
+
+/* الجوال بالعرض */
+
+@media(max-height:550px)
+and (orientation:landscape){
+
+    body{
+
+        align-items:flex-start;
+
+        padding:15px;
+    }
+
+
+    .finish-box{
+
+        padding:20px;
+
+        width:min(800px,95%);
+    }
+
+
+    .complete-title{
+
+        font-size:30px;
+
+        margin-bottom:10px;
+    }
+
+
+    .title-sound{
+
+        width:45px;
+        height:45px;
+
+        margin-bottom:15px;
+    }
+
+
+    .question{
+
+        font-size:26px;
+    }
+
+
+    .question-sound{
+
+        width:45px;
+        height:45px;
+
+        margin-bottom:15px;
+    }
+
+
+    .answer-sound{
+
+        width:45px;
+        height:45px;
+    }
+
+}
+
+
+/* أدوات الوصول */
+body { flex-direction: column; justify-content: flex-start; padding: 20px 0; gap: 20px; }
+.finish-box { margin-block: auto; overflow-wrap: anywhere; }
+.accessibility-bar { width: min(850px, 90%); display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.accessibility-bar select { font: bold 14px Tahoma, Arial, sans-serif; color: #59472e; background: rgba(255,255,255,.8); border: 1px solid #c4af89; border-radius: 30px; padding: 10px; cursor: pointer; }
+.accessibility-bar option:checked { background: #94743f; color: white; }
+.answers { flex-wrap: wrap; }
+.answer-box { min-width: 0; max-width: 100%; }
+.answer-button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.complete-title { font-size: calc(clamp(32px,5vw,55px) * var(--app-font-scale,1)); }
+.question { font-size: calc(clamp(25px,4vw,40px) * var(--app-font-scale,1)); }
+.answer-button { font-size: calc(clamp(23px,3vw,32px) * var(--app-font-scale,1)); }
+@media(max-height:550px) and (orientation:landscape) {
+.complete-title { font-size: calc(30px * var(--app-font-scale,1)); }
+.question { font-size: calc(26px * var(--app-font-scale,1)); }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="accessibility-bar">
+    <select id="speechSpeedControl" aria-label="سرعة الصوت"></select>
+    <select id="fontSizeControl" aria-label="تكبير الخط"></select>
+</div>
+<div class="finish-box">
+
+
+    <!-- رسالة الإتمام -->
+
+    <h1
+        class="complete-title"
+        id="completeText">
+
+        تم إتمام الحج
+
+    </h1>
+
+
+    <button
+        class="title-sound"
+        type="button"
+        onclick="speakElement('completeText')">
+
+        🔊
+
+    </button>
+
+
+
+    <!-- السؤال -->
+
+    <div
+        class="question"
+        id="questionText">
+
+        هل تريد أداء شعيرة أخرى؟
+
+    </div>
+
+
+    <button
+        class="question-sound"
+        type="button"
+        onclick="speakElement('questionText')">
+
+        🔊
+
+    </button>
+
+
+
+    <!-- نعم / لا -->
+
+    <div class="answers">
+
+
+        <!-- نعم -->
+
+        <div class="answer-box">
+
+
+            <button
+                class="answer-button"
+                id="yesText"
+                type="button"
+                onclick="chooseYes()">
+
+                نعم
+
+            </button>
+
+
+            <button
+                class="answer-sound"
+                type="button"
+                onclick="speakElement('yesText')">
+
+                🔊
+
+            </button>
+
+
+        </div>
+
+
+
+        <!-- لا -->
+
+        <div class="answer-box">
+
+
+            <button
+                class="answer-button"
+                id="noText"
+                type="button"
+                onclick="chooseNo()">
+
+                لا
+
+            </button>
+
+
+            <button
+                class="answer-sound"
+                type="button"
+                onclick="speakElement('noText')">
+
+                🔊
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script src="app.js"></script>
+<script>
+function setupFinishControls() {
+    const speed = document.getElementById("speechSpeedControl");
+    const font = document.getElementById("fontSizeControl");
+    const labels = { ar: ["سرعة الصوت", "تكبير الخط"], en: ["Speech speed", "Text size"], ur: ["آواز کی رفتار", "متن کا سائز"] }[selectedLanguage];
+    speed.setAttribute("aria-label", labels[0]);
+    font.setAttribute("aria-label", labels[1]);
+    speed.title = labels[0];
+    font.title = labels[1];
+    availableSpeechSpeeds.forEach(value => {
+        speed.add(new Option("🔊 " + getSpeedLabel(value, selectedLanguage), String(value)));
+    });
+    availableFontSizes.forEach(value => {
+        font.add(new Option("Aa " + getFontSizeLabel(value, selectedLanguage), String(value)));
+    });
+    speed.value = String(getSpeechSpeed());
+    font.value = String(getFontSize());
+    speed.addEventListener("change", () => setSpeechSpeed(speed.value));
+    font.addEventListener("change", () => setFontSize(font.value));
+}
+document.addEventListener("DOMContentLoaded", setupFinishControls);
+
+</script>
+<script>
+
+/* =========================================
+   اللغة المختارة من الصفحة الرئيسية
+========================================= */
+
+let selectedLanguage =
+    localStorage.getItem("selectedLanguage")
+    ||
+    localStorage.getItem("language")
+    ||
+    "ar";
+
+
+/* نتأكد أن اللغة صحيحة */
+
+if(
+    !["ar","en","ur"]
+    .includes(selectedLanguage)
+){
+
+    selectedLanguage = "ar";
+
+}
+
+
+/* =========================================
+   أكواد الصوت
+========================================= */
+
+const speechLanguages = {
+
+    ar: "ar-SA",
+
+    en: "en-US",
+
+    ur: "ur-PK",
+
+
+
+};
+
+
+/* =========================================
+   اتجاه الصفحة
+========================================= */
+
+const directions = {
+
+    ar: "rtl",
+
+    en: "ltr",
+
+    ur: "rtl",
+
+
+
+};
+
+
+document.documentElement.lang =
+    selectedLanguage;
+
+
+document.documentElement.dir =
+    directions[selectedLanguage];
+
+
+/* =========================================
+   ترجمات الصفحة
+========================================= */
+
+const translations = {
+
+
+    /* =====================
+       العربية
+    ===================== */
+
+    ar: {
+
+        title:
+            "إتمام الشعيرة",
+
+        complete:
+            "تم إتمام الحج",
+
+        question:
+            "هل تريد أداء شعيرة أخرى؟",
+
+      yes:
+  "نعم، اختيار الشعيرة",
+
+     no:
+  "لا، العودة للرئيسية",
+
+    },
+
+
+    /* =====================
+       English
+    ===================== */
+
+    en: {
+
+        title:
+            "Ritual Completion",
+
+        complete:
+            "Hajj Completed",
+
+        question:
+            "Would you like to perform another ritual?",
+
+         yes: "Yes, Choose a Ritual",
+        
+         no: "No, Return to Home"
+
+    },
+
+
+    /* =====================
+       اردو
+    ===================== */
+
+    ur: {
+
+        title:
+            "عبادت کی تکمیل",
+
+        complete:
+            "حج مکمل ہو گیا",
+
+        question:
+            "کیا آپ کوئی اور عبادت ادا کرنا چاہتے ہیں؟",
+
+        yes: "ہاں، عبادت کا انتخاب کریں",
+        
+         no: "نہیں، مرکزی صفحے پر واپس جائیں"
+
+    },
+
+
+    /* =====================
+       Bahasa Indonesia
+    ===================== */
+
+    id: {
+
+        title:
+            "Penyelesaian Ibadah",
+
+        complete:
+            "Haji Selesai",
+
+        question:
+            "Apakah Anda ingin melakukan ibadah lainnya?",
+
+        yes:
+            "Ya",
+
+        no:
+            "Tidak"
+
+    },
+
+
+    /* =====================
+       Türkçe
+    ===================== */
+
+    tr: {
+
+        title:
+            "İbadetin Tamamlanması",
+
+        complete:
+            "Hac Tamamlandı",
+
+        question:
+            "Başka bir ibadet yapmak ister misiniz?",
+
+        yes:
+            "Evet",
+
+        no:
+            "Hayır"
+
+    },
+
+
+    /* =====================
+       বাংলা
+    ===================== */
+
+    bn: {
+
+        title:
+            "ইবাদত সম্পন্ন",
+
+        complete:
+            "হজ সম্পন্ন হয়েছে",
+
+        question:
+            "আপনি কি আরেকটি ইবাদত পালন করতে চান?",
+
+        yes:
+            "হ্যাঁ",
+
+        no:
+            "না"
+
+    }
+
+};
+
+
+/* =========================================
+   تحميل اللغة
+========================================= */
+
+function loadLanguage(){
+
+    const lang =
+        translations[selectedLanguage]
+        ||
+        translations.ar;
+
+
+    /* عنوان التبويب */
+
+    document.title =
+        lang.title;
+
+
+    /* تم إتمام الحج */
+
+    document.getElementById(
+        "completeText"
+    ).textContent =
+        lang.complete;
+
+
+    /* السؤال */
+
+    document.getElementById(
+        "questionText"
+    ).textContent =
+        lang.question;
+
+
+    /* نعم */
+
+    document.getElementById(
+        "yesText"
+    ).textContent =
+        lang.yes;
+
+
+    /* لا */
+
+    document.getElementById(
+        "noText"
+    ).textContent =
+        lang.no;
+
+}
+
+
+/* =========================================
+   الصوت
+========================================= */
+
+function speakElement(id){
+
+    const element =
+        document.getElementById(id);
+
+
+    if(!element){
+
+        return;
+
+    }
+
+
+    const text =
+        element.textContent.trim();
+
+
+    if(!text){
+
+        return;
+
+    }
+
+
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+
+    /* نفس لغة الصفحة */
+
+    speech.lang =
+        speechLanguages[
+            selectedLanguage
+        ]
+        ||
+        "ar-SA";
+
+
+    speech.rate = 0.85 * getSpeechSpeed();
+
+
+    speech.pitch =
+        1;
+
+
+    speech.volume =
+        1;
+
+
+    window.speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+/* =========================================
+   نعم
+   يرجع لاختيار الشعيرة
+========================================= */
+
+function clearHajjProgress() {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && (/^hajj_.*_counter$/.test(key) || key.startsWith("hajj_tashreeq_"))) {
+            keys.push(key);
+        }
+    }
+    keys.forEach(key => localStorage.removeItem(key));
+}
+
+function chooseYes(){
+
+    clearHajjProgress();
+
+    localStorage.removeItem(
+        "currentStep"
+    );
+
+
+    localStorage.removeItem(
+        "lastPage"
+    );
+
+
+    /*
+       لا نحذف selectedLanguage
+       عشان تظل نفس اللغة
+    */
+
+
+    window.location.href = "choose.php";
+
+}
+
+
+/* =========================================
+   لا
+   يرجع للرئيسية
+========================================= */
+
+function chooseNo(){
+
+    clearHajjProgress();
+
+    localStorage.removeItem(
+        "currentStep"
+    );
+
+
+    localStorage.removeItem(
+        "currentRitual"
+    );
+
+
+    localStorage.removeItem(
+        "lastPage"
+    );
+
+
+    /*
+       مهم جداً:
+       لا نحذف selectedLanguage
+       عشان اللغة تظل محفوظة
+    */
+
+
+window.location.href = "index.html";
+    
+}
+
+
+/* =========================================
+   تشغيل الصفحة
+========================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadLanguage
+);
+
+</script>
+
+
+</body>
+
+</html>

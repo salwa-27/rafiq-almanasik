@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختيار نسك الحج | رفيق المناسك</title>
+<style>
+/* تنسيق الصفحة وأدوات التحكم */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --scale: 1;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma,Arial,sans-serif;
+  background: linear-gradient(#fffaf0e8,#f6efdfed),url("backgrund.jpg") center/cover fixed;
+  color: #075f50;
+}
+
+main {
+  width: min(1000px,94%);
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+h1 {
+  text-align: center;
+  font-size: calc(clamp(28px,4vw,46px)*var(--scale));
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.intro {
+  text-align: center;
+  line-height: 1.8;
+  font-size: calc(18px*var(--scale));
+}
+
+.card {
+  background: #ffffffed;
+  border: 2px solid #d6b66d;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 8px 22px #0002;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 12px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: calc(25px*var(--scale));
+}
+
+.card p {
+  line-height: 1.8;
+  margin: 8px 0;
+  font-size: calc(16px*var(--scale));
+}
+
+.sound {
+  width: 46px;
+  height: 46px;
+  border: 2px solid #c89d4c;
+  border-radius: 50%;
+  background: #fff;
+  color: #075f50;
+  font-size: 21px;
+  cursor: pointer;
+  flex: none;
+}
+
+.choose,.secondary {
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 20px;
+  font: bold 16px Tahoma,Arial;
+  font-size: calc(16px*var(--scale));
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.choose {
+  background: #075f50;
+  color: white;
+}
+
+.secondary {
+  background: #d6b66d;
+  color: #075f50;
+}
+
+.choose:hover {
+  background: #064b40;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  grid-column: 1/-1;
+}
+
+.foot {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.access-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.access-options {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.access-menu {
+  position: relative;
+}
+
+.access-pill,.top-back {
+  border: 1.5px solid #c89d4c;
+  border-radius: 30px;
+  background: #f8e6b7b0;
+  color: #075f50;
+  padding: 10px 14px;
+  font: bold 14px Tahoma,Arial;
+  cursor: pointer;
+  list-style: none;
+}
+
+.access-pill::-webkit-details-marker {
+  display: none;
+}
+
+.top-back {
+  font-size: 24px;
+  flex: none;
+  padding: 4px 14px;
+}
+
+.access-list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 5px);
+  z-index: 20;
+  background: #fffaf0;
+  border: 1px solid #c89d4c;
+  border-radius: 16px;
+  padding: 6px;
+  min-width: 100%;
+  box-shadow: 0 4px 15px #0002;
+  display: grid;
+  gap: 4px;
+}
+
+.access-list button {
+  border: 0;
+  background: transparent;
+  color: #075f50;
+  border-radius: 20px;
+  padding: 9px 14px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.access-list button[aria-pressed="true"] {
+  background: #d6b66d;
+  font-weight: bold;
+}
+
+button:focus-visible,summary:focus-visible {
+  outline: 3px solid #075f50;
+  outline-offset: 3px;
+}
+
+@media (max-width:560px) {
+  main {
+    padding-top: 20px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .card h2 {
+    font-size: calc(21px*var(--scale));
+  }
+  .row button:not(.sound) {
+    flex: 1;
+  }
+  .access-pill {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+/* مكبرات الصوت المستقلة */
+.spoken-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.spoken-row > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.card {
+  grid-template-columns: minmax(0, 1fr);
+}
+.card .spoken-row {
+  justify-content: space-between;
+}
+.access-bar {
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+<main>
+<!-- أدوات التحكم والرجوع -->
+  <nav class="access-bar">
+    <button type="button" class="top-back" id="topBack"></button>
+    <div class="access-options" id="accessOptions"></div>
+  </nav>
+<div class="spoken-row">
+    <h1 id="title"></h1>
+    <button class="sound" id="titleSound" type="button">🔊</button>
+  </div>
+<div class="spoken-row">
+    <p class="intro" id="intro"></p>
+    <button class="sound" id="introSound" type="button">🔊</button>
+  </div>
+<!-- بطاقات أنواع الحج -->
+  <section id="choices"></section>
+<div class="foot">
+    <button class="secondary" id="backBtn" onclick="goBack()"></button>
+    <button class="sound" onclick="speak(t.back)">🔊</button>
+  </div>
+</main>
+<script>
+// الترجمات وإعدادات الصفحة
+const words = {
+    ar: { title: "اختيار نوع النسك", intro: "اختر طريقة الحج لتظهر لك خريطة تفاعلية خاصة بمراحل هذا النسك.", back: "رجوع", select: "دخول الخريطة", listen: "استمع", speed: "سرعة الصوت", font: "تكبير الخط", types: {
+            tamattu: ["التمتع", "الإحرام بالعمرة أولًا، ثم التحلل منها، ثم الإحرام بالحج في وقته."], qiran: ["القِران", "الإحرام بالحج والعمرة معًا، والبقاء على الإحرام حتى التحلل."], ifrad: ["الإفراد", "الإحرام بالحج وحده والبقاء على الإحرام حتى التحلل."]
+        } },
+    en: { title: "Choose a Hajj type", intro: "Choose a Hajj type to open its own interactive map and stages.", back: "Back", select: "Enter map", listen: "Listen", speed: "Audio speed", font: "Text size", types: {
+            tamattu: ["Tamattu", "Enter ihram for Umrah first, complete it and exit ihram, then enter ihram for Hajj at its time."], qiran: ["Qiran", "Enter ihram for Hajj and Umrah together and remain in ihram until release."], ifrad: ["Ifrad", "Enter ihram for Hajj alone and remain in ihram until release."]
+        } },
+    ur: { title: "حج کی قسم منتخب کریں", intro: "اپنے حج کے طریقے کے لیے اس کے مراحل کا الگ انٹرایکٹو نقشہ کھولیں۔", back: "واپس", select: "نقشے میں داخل ہوں", listen: "سنیں", speed: "آواز کی رفتار", font: "متن کا سائز", types: {
+            tamattu: ["تمتع", "پہلے عمرے کا احرام، پھر عمرہ مکمل کرکے احرام کھولنا، اور وقت پر حج کا احرام باندھنا۔"], qiran: ["قران", "حج اور عمرہ دونوں کا ایک ساتھ احرام باندھنا اور تحلل تک احرام میں رہنا۔"], ifrad: ["افراد", "صرف حج کا احرام باندھنا اور تحلل تک احرام میں رہنا۔"]
+        } }
+};
+const saved = localStorage.getItem("selectedLanguage") || localStorage.getItem("language") || "ar";
+const lang = ["ar", "en", "ur"].includes(saved) ? saved : "ar", t = words[lang];
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+const speeds = [.25, .5, 1, 1.5, 2], sizes = [0, 10, 20, 30, 40, 50, 60];
+function setting(key, allowed, fallback) { const raw = localStorage.getItem(key);
+ const n = raw === null ? fallback : Number(raw);
+ return allowed.includes(n) ? n : fallback;
+ }
+function numberLabel(n) { return String(n).replace(/[0-9]/g, d => lang === "ar" ? "٠١٢٣٤٥٦٧٨٩"[d] : lang === "ur" ? "۰۱۲۳۴۵۶۷۸۹"[d] : d).replace(/\./g, lang === "en" ? "." : "٫");
+ }
+function applySize() { document.documentElement.style.setProperty("--scale", 1 + setting("app_font_size", sizes, 0) / 100);
+ }
+function menu(label, key, values, fallback, format) { const details = document.createElement("details");
+ details.className = "access-menu";
+ const summary = document.createElement("summary");
+ summary.className = "access-pill";
+ const list = document.createElement("div");
+ list.className = "access-list";
+ details.append(summary, list);
+ function render() { const current = setting(key, values, fallback);
+ summary.textContent = label + " " + format(current) + " ▾";
+ list.replaceChildren();
+ for (const value of values) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = format(value);
+    b.setAttribute("aria-pressed", String(value === current));
+    b.onclick = () => { localStorage.setItem(key, String(value));
+ applySize();
+ render();
+ details.open = false;
+ summary.focus();
+ };
+    list.append(b);
+} } render();
+ details.addEventListener("toggle", () => { if (details.open)
+    document.querySelectorAll(".access-menu").forEach(other => { if (other !== details)
+        other.open = false; }); });
+ document.getElementById("accessOptions").append(details);
+ }
+menu(t.speed, "tts_speed", speeds, 1, n => numberLabel(n === 1 || n === 2 ? String(n) : n.toFixed(2)));
+menu(t.font, "app_font_size", sizes, 0, n => numberLabel(n) + (lang === "en" ? "%" : "٪"));
+applySize();
+document.addEventListener("click", e => { document.querySelectorAll(".access-menu[open]").forEach(d => { if (!d.contains(e.target))
+    d.open = false; }); });
+document.addEventListener("keydown", e => { if (e.key === "Escape")
+    document.querySelectorAll(".access-menu[open]").forEach(d => { d.open = false; d.querySelector("summary").focus(); }); });
+function goBack() { if ("speechSynthesis" in window)
+    speechSynthesis.cancel();
+ location.href = "choose.html";
+ }
+const topBack = document.getElementById("topBack");
+topBack.textContent = lang === "en" ? "←" : "→";
+topBack.setAttribute("aria-label", t.back);
+topBack.onclick = goBack;
+document.getElementById("title").textContent = t.title;
+document.getElementById("intro").textContent = t.intro;
+document.getElementById("backBtn").textContent = t.back;
+for (const [id, value] of [["titleSound", t.title], ["introSound", t.intro]]) {
+    const button = document.getElementById(id);
+    button.setAttribute("aria-label", t.listen + " " + value);
+    button.onclick = () => speak(value);
+}
+document.querySelectorAll(".foot .sound").forEach(button => button.setAttribute("aria-label", t.listen + " " + t.back));
+const options = document.getElementById("choices");
+for (const [key, [name, description]] of Object.entries(t.types)) {
+    const card = document.createElement("article");
+    card.className = "card";
+    const copy = document.createElement("div");
+    const heading = document.createElement("h2");
+    heading.textContent = name;
+    const p = document.createElement("p");
+    p.textContent = description;
+    const nameRow = document.createElement("div");
+    nameRow.className = "spoken-row";
+    const descriptionRow = document.createElement("div");
+    descriptionRow.className = "spoken-row";
+    const sound = document.createElement("button");
+    sound.type = "button";
+    sound.className = "sound";
+    sound.textContent = "🔊";
+    sound.setAttribute("aria-label", t.listen + " " + name);
+    sound.onclick = () => speak(name);
+    const descriptionSound = sound.cloneNode(true);
+    descriptionSound.setAttribute("aria-label", t.listen + " " + description);
+    descriptionSound.onclick = () => speak(description);
+    nameRow.append(heading, sound);
+    descriptionRow.append(p, descriptionSound);
+    copy.append(nameRow, descriptionRow);
+    const row = document.createElement("div");
+    row.className = "row";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choose";
+    button.textContent = t.select;
+    button.onclick = () => { localStorage.setItem("hajjType", key);
+ location.href = "hajj-route.html?type=" + key;
+ };
+    const buttonSound = document.createElement("button");
+    buttonSound.type = "button";
+    buttonSound.className = "sound";
+    buttonSound.textContent = "🔊";
+    buttonSound.setAttribute("aria-label", t.listen + " " + t.select + " " + name);
+    buttonSound.onclick = () => speak(t.select);
+    row.append(button, buttonSound);
+    card.append(copy, row);
+    options.append(card);
+}
+function speak(text) { if (!("speechSynthesis" in window))
+    return;
+ const u = new SpeechSynthesisUtterance(text);
+ u.lang = { ar: "ar-SA", en: "en-US", ur: "ur-PK" }[lang];
+ u.rate = setting("tts_speed", speeds, 1);
+ speechSynthesis.cancel();
+ speechSynthesis.speak(u);
+ }
+</script>
+</body>
+</html>

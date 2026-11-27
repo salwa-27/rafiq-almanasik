@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>خطوات الحج - رفيق المناسك</title>
+
+<style>
+
+/* ================================
+   إعداد الصفحة
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+
+/* ================================
+   خريطة الحج
+================================ */
+
+.map-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #f6efdf;
+}
+
+
+/* صورة الخريطة */
+
+.map-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 1;
+}
+
+
+/* ================================
+   عنوان الصفحة
+================================ */
+
+.map-title {
+    position: absolute;
+
+    top: 2%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 6px 18px;
+
+    background: rgba(255,255,255,0.96);
+
+    border: 2px solid #c89d4c;
+    border-radius: 35px;
+
+    color: #075f50;
+
+    font-size: clamp(18px, 1.8vw, 30px);
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    box-shadow: 0 2px 7px rgba(0,0,0,0.10);
+}
+
+
+/* ================================
+   تصميم الخطوات
+================================ */
+
+.step {
+    position: absolute;
+
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    padding: 3px 6px;
+
+    background: rgba(255,255,255,0.95);
+
+    border: 2px solid #c89d4c;
+    border-radius: 30px;
+
+    color: #075f50;
+
+    white-space: nowrap;
+
+    box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+}
+
+
+/* رقم الخطوة */
+
+.number {
+    width: clamp(26px, 2.1vw, 38px);
+    height: clamp(26px, 2.1vw, 38px);
+
+    min-width: clamp(26px, 2.1vw, 38px);
+
+    border-radius: 50%;
+
+    background: #075f50;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: clamp(10px, 0.9vw, 16px);
+    font-weight: bold;
+
+    flex-shrink: 0;
+}
+
+
+/* اسم الخطوة */
+
+.step-name {
+    font-size: clamp(10px, 0.9vw, 16px);
+    font-weight: bold;
+
+    line-height: 1.2;
+
+    cursor: pointer;
+}
+
+
+.step-name:hover {
+    color: #c89d4c;
+}
+
+
+/* ================================
+   السماعات
+================================ */
+
+.speaker {
+    width: clamp(26px, 2.1vw, 38px);
+    height: clamp(26px, 2.1vw, 38px);
+
+    min-width: clamp(26px, 2.1vw, 38px);
+
+    border-radius: 50%;
+
+    border: 2px solid #c89d4c;
+
+    background: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    font-size: clamp(11px, 0.9vw, 16px);
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+
+.speaker:hover {
+    background: #f6efdf;
+}
+
+
+/* =================================================
+   أماكن خطوات الحج
+================================================= */
+
+
+/* 1 - الإحرام */
+
+.s1 {
+    top: 13%;
+    left: 5%;
+}
+
+
+/* 2 - طواف القدوم */
+
+.s2 {
+    top: 15%;
+    left: 23%;
+}
+
+
+/* =================================================
+   3 - السعي بين الصفا والمروة
+
+   مرفوعة فوق عند صورة السعي
+================================================= */
+
+.s3 {
+    top: 12%;
+    right: 34%;
+}
+
+
+/* =================================================
+   4 - المبيت في منى
+================================================= */
+
+.s4 {
+    top: 24%;
+    right: 4%;
+}
+
+
+/* 5 - الوقوف بعرفة */
+
+.s5 {
+    top: 45%;
+    left: 5%;
+}
+
+
+/* 6 - المبيت بمزدلفة */
+
+.s6 {
+    top: 49%;
+    left: 38%;
+}
+
+
+/* 7 - رمي جمرة العقبة */
+
+.s7 {
+    top: 42%;
+    right: 7%;
+}
+
+
+/* 8 - ذبح الهدي */
+
+.s8 {
+    bottom: 13%;
+    left: 5%;
+}
+
+
+/* 9 - الحلق أو التقصير */
+
+.s9 {
+    bottom: 10%;
+    left: 25%;
+}
+
+
+/* 10 - طواف الإفاضة */
+
+.s10 {
+    bottom: 14%;
+    left: 48%;
+}
+
+
+/* 11 - رمي الجمرات */
+
+.s11 {
+    bottom: 15%;
+    right: 17%;
+}
+
+
+/* 12 - طواف الوداع */
+
+.s12 {
+    bottom: 9%;
+    right: 3%;
+}
+
+
+/* ================================
+   الرجوع
+================================ */
+
+.back-box {
+    position: absolute;
+
+    bottom: 2%;
+    left: 2%;
+
+    z-index: 40;
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    direction: rtl;
+}
+
+
+.back-btn {
+    border: 2px solid #c89d4c;
+    border-radius: 25px;
+
+    background: white;
+
+    color: #075f50;
+
+    padding: 6px 12px;
+
+    font-family: inherit;
+
+    font-size: clamp(11px, 0.9vw, 15px);
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+.back-btn:hover {
+    background: #f6efdf;
+}
+
+
+/* ================================
+   للشاشات الأصغر
+================================ */
+
+@media (max-width: 1100px) {
+
+    .step {
+        padding: 2px 4px;
+        gap: 2px;
+    }
+
+    .step-name {
+        font-size: 10px;
+    }
+
+    .number,
+    .speaker {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+
+        font-size: 10px;
+    }
+
+}
+
+
+@media (max-height: 700px) {
+
+    .map-title {
+        font-size: 20px;
+        padding: 5px 14px;
+    }
+
+    .step-name {
+        font-size: 11px;
+    }
+
+}
+
+
+/* Accessibility controls */
+.map-tools{position:absolute;top:1%;inset-inline-end:1%;z-index:60;display:flex;gap:6px;flex-wrap:wrap;max-width:48%}
+.map-tools details{position:relative}
+.map-tools summary,.back-btn{list-style:none;background:rgba(239,218,170,.94);border:2px solid #c89d4c;border-radius:25px;padding:7px 12px;color:#075f50;font:bold 13px Tahoma,Arial,sans-serif;cursor:pointer}
+.map-tools summary::-webkit-details-marker{display:none}
+.map-options{position:absolute;inset-inline-end:0;top:100%;background:#fff;border:1px solid #c89d4c;border-radius:12px;padding:5px;min-width:90px;max-height:55vh;overflow:auto;box-shadow:0 4px 12px #0002}
+.map-options button{display:block;width:100%;padding:7px;border:0;border-radius:8px;background:white;color:#075f50;cursor:pointer;font:inherit}
+.map-options button[aria-pressed=true]{background:#efdaaa;font-weight:bold}
+.back-box{top:1%;bottom:auto;left:auto;inset-inline-start:1%;direction:inherit;z-index:60}
+.map-title{top:7%;font-size:calc(clamp(18px,1.8vw,30px) * var(--app-font-scale,1));max-width:95%;white-space:normal;text-align:center}
+.step-name{font-size:calc(clamp(10px,.9vw,16px) * var(--app-font-scale,1))}
+.number{font-size:calc(clamp(10px,.9vw,16px) * var(--app-font-scale,1))}
+/* Scroll the original map on narrow screens rather than overlap its markers. */
+@media(max-width:900px),(max-height:550px){html,body{overflow:auto}.map-container{min-width:1100px;min-height:700px}.map-tools,.back-box{position:fixed}.map-title{top:6%}}
+html.large-map,html.large-map body{overflow:auto}
+html.large-map .map-container{min-width:1800px;min-height:950px}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="map-container">
+<div class="map-tools">
+<details><summary id="speedSummary">🔊 ١</summary><div class="map-options" id="speedOptions"></div></details>
+<details><summary id="fontSummary">A+ ٠٪</summary><div class="map-options" id="fontOptions"></div></details>
+</div>
+
+
+<!-- صورة الخريطة -->
+
+<img
+    src="hajj-map.png"
+    class="map-image"
+    alt="خريطة الحج"
+>
+
+
+<!-- ==========================
+     العنوان
+========================== -->
+
+<div class="map-title">
+
+    <span id="mapTitle">
+        خطوات الحج
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('title')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     1 الإحرام
+========================== -->
+
+<div class="step s1">
+
+    <span class="number">1</span>
+
+    <span
+        class="step-name"
+        data-key="ihram"
+        onclick="openStep('ihram')">
+        الإحرام
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('ihram')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     2 طواف القدوم
+========================== -->
+
+<div class="step s2">
+
+    <span class="number">2</span>
+
+    <span
+        class="step-name"
+        data-key="arrivalTawaf"
+        onclick="openStep('arrival')">
+        طواف القدوم
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('arrivalTawaf')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     3 السعي
+========================== -->
+
+<div class="step s3">
+
+    <span class="number">3</span>
+
+    <span
+        class="step-name"
+        data-key="sai"
+        onclick="openStep('sai')">
+        السعي بين الصفا والمروة
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('sai')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     4 المبيت في منى
+========================== -->
+
+<div class="step s4">
+
+    <span class="number">4</span>
+
+    <span
+        class="step-name"
+        data-key="mina"
+        onclick="openStep('mina')">
+        المبيت في منى
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('mina')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     5 الوقوف بعرفة
+========================== -->
+
+<div class="step s5">
+
+    <span class="number">5</span>
+
+    <span
+        class="step-name"
+        data-key="arafah"
+        onclick="openStep('arafah')">
+        الوقوف بعرفة
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('arafah')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     6 المبيت بمزدلفة
+========================== -->
+
+<div class="step s6">
+
+    <span class="number">6</span>
+
+    <span
+        class="step-name"
+        data-key="muzdalifah"
+        onclick="openStep('muzdalifah')">
+        المبيت بمزدلفة
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('muzdalifah')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     7 رمي جمرة العقبة
+========================== -->
+
+<div class="step s7">
+
+    <span class="number">7</span>
+
+    <span
+        class="step-name"
+        data-key="aqabah"
+        onclick="openStep('aqabah')">
+        رمي جمرة العقبة
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('aqabah')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     8 ذبح الهدي
+========================== -->
+
+<div class="step s8">
+
+    <span class="number">8</span>
+
+    <span
+        class="step-name"
+        data-key="hady"
+        onclick="openStep('hady')">
+        ذبح الهدي
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('hady')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     9 الحلق أو التقصير
+========================== -->
+
+<div class="step s9">
+
+    <span class="number">9</span>
+
+    <span
+        class="step-name"
+        data-key="haircut"
+        onclick="openStep('haircut')">
+        الحلق أو التقصير
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('haircut')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     10 طواف الإفاضة
+========================== -->
+
+<div class="step s10">
+
+    <span class="number">10</span>
+
+    <span
+        class="step-name"
+        data-key="ifadah"
+        onclick="openStep('ifadah')">
+        طواف الإفاضة
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('ifadah')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     11 رمي الجمرات
+========================== -->
+
+<div class="step s11">
+
+    <span class="number">11</span>
+
+    <span
+        class="step-name"
+        data-key="jamarat"
+        onclick="openStep('tashreeq')">
+        رمي الجمرات
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('jamarat')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     12 طواف الوداع
+========================== -->
+
+<div class="step s12">
+
+    <span class="number">12</span>
+
+    <span
+        class="step-name"
+        data-key="farewell"
+        onclick="openStep('farewell')">
+        طواف الوداع
+    </span>
+
+    <button
+        class="speaker"
+        onclick="speakKey('farewell')">
+        🔊
+    </button>
+
+</div>
+
+
+<!-- ==========================
+     الرجوع
+========================== -->
+
+<div class="back-box">
+
+    <button
+        id="backButton"
+        class="back-btn"
+        onclick="goBack()">
+        رجوع
+    </button>
+
+    <button
+        class="speaker"
+        onclick="speakKey('back')">
+        🔊
+    </button>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+/* =========================================
+   الترجمات
+========================================= */
+
+const translations = {
+
+    ar: {
+
+        title: "خطوات الحج",
+
+        ihram: "الإحرام",
+
+        arrivalTawaf: "طواف القدوم",
+
+        sai: "السعي بين الصفا والمروة",
+
+        mina: "المبيت في منى",
+
+        arafah: "الوقوف بعرفة",
+
+        muzdalifah: "المبيت بمزدلفة",
+
+        aqabah: "رمي جمرة العقبة",
+
+        hady: "ذبح الهدي",
+
+        haircut: "الحلق أو التقصير",
+
+        ifadah: "طواف الإفاضة",
+
+        jamarat: "رمي الجمرات",
+
+        farewell: "طواف الوداع",
+
+        back: "رجوع"
+    },
+
+
+    en: {
+
+        title: "Hajj Steps",
+
+        ihram: "Ihram",
+
+        arrivalTawaf: "Arrival Tawaf",
+
+        sai: "Sa'i between Safa and Marwah",
+
+        mina: "Staying in Mina",
+
+        arafah: "Standing at Arafah",
+
+        muzdalifah: "Staying in Muzdalifah",
+
+        aqabah: "Stoning Jamrat Al-Aqabah",
+
+        hady: "Offering the Hady",
+
+        haircut: "Shaving or Trimming the Hair",
+
+        ifadah: "Tawaf Al-Ifadah",
+
+        jamarat: "Stoning the Jamarat",
+
+        farewell: "Farewell Tawaf",
+
+        back: "Back"
+    },
+
+
+    ur: {
+
+        title: "حج کے مراحل",
+
+        ihram: "احرام",
+
+        arrivalTawaf: "طوافِ قدوم",
+
+        sai: "صفا اور مروہ کے درمیان سعی",
+
+        mina: "منیٰ میں قیام",
+
+        arafah: "عرفات میں وقوف",
+
+        muzdalifah: "مزدلفہ میں قیام",
+
+        aqabah: "جمرۂ عقبہ کی رمی",
+
+        hady: "قربانی",
+
+        haircut: "حلق یا بال چھوٹے کرنا",
+
+        ifadah: "طوافِ افاضہ",
+
+        jamarat: "جمرات کی رمی",
+
+        farewell: "طوافِ وداع",
+
+        back: "واپس"
+    },
+
+
+    id: {
+
+        title: "Tahapan Haji",
+
+        ihram: "Ihram",
+
+        arrivalTawaf: "Tawaf Qudum",
+
+        sai: "Sa'i antara Safa dan Marwah",
+
+        mina: "Bermalam di Mina",
+
+        arafah: "Wukuf di Arafah",
+
+        muzdalifah: "Bermalam di Muzdalifah",
+
+        aqabah: "Melontar Jamrah Aqabah",
+
+        hady: "Menyembelih Hadyu",
+
+        haircut: "Mencukur atau Memendekkan Rambut",
+
+        ifadah: "Tawaf Ifadah",
+
+        jamarat: "Melontar Jamarat",
+
+        farewell: "Tawaf Wada",
+
+        back: "Kembali"
+    },
+
+
+    tr: {
+
+        title: "Hac Adımları",
+
+        ihram: "İhram",
+
+        arrivalTawaf: "Kudüm Tavafı",
+
+        sai: "Safa ile Merve Arasında Sa'y",
+
+        mina: "Mina'da Geceleme",
+
+        arafah: "Arafat Vakfesi",
+
+        muzdalifah: "Müzdelife'de Geceleme",
+
+        aqabah: "Akabe Cemresine Taş Atma",
+
+        hady: "Kurban Kesme",
+
+        haircut: "Saçı Tıraş Etme veya Kısaltma",
+
+        ifadah: "İfâda Tavafı",
+
+        jamarat: "Cemrelere Taş Atma",
+
+        farewell: "Veda Tavafı",
+
+        back: "Geri"
+    },
+
+
+    bn: {
+
+        title: "হজের ধাপসমূহ",
+
+        ihram: "ইহরাম",
+
+        arrivalTawaf: "তাওয়াফে কুদুম",
+
+        sai: "সাফা ও মারওয়ার মধ্যে সাঈ",
+
+        mina: "মিনায় অবস্থান",
+
+        arafah: "আরাফাতে অবস্থান",
+
+        muzdalifah: "মুযদালিফায় অবস্থান",
+
+        aqabah: "জামরাতুল আকাবায় পাথর নিক্ষেপ",
+
+        hady: "হাদি কুরবানি",
+
+        haircut: "মাথা মুণ্ডন বা চুল ছোট করা",
+
+        ifadah: "তাওয়াফে ইফাদা",
+
+        jamarat: "জামারাতে পাথর নিক্ষেপ",
+
+        farewell: "বিদায়ী তাওয়াফ",
+
+        back: "ফিরে যান"
+    }
+
+};
+
+
+/* =========================================
+   لغات الصوت
+========================================= */
+
+const voiceLanguages = {
+
+    ar: "ar-SA",
+    en: "en-US",
+    ur: "ur-PK"
+
+};
+
+
+/* =========================================
+   معرفة اللغة
+========================================= */
+
+function getSelectedLanguage() {
+
+    let language =
+        localStorage.getItem("selectedLanguage")
+        ||
+        localStorage.getItem("language")
+        ||
+        "ar";
+
+
+    if (!["ar", "en", "ur"].includes(language)) {
+        language = "ar";
+    }
+
+
+    return language;
+}
+
+
+/* =========================================
+   تطبيق اللغة
+========================================= */
+
+function applyLanguage() {
+
+    const language = getSelectedLanguage();
+
+    const text = translations[language];
+
+
+    if (
+        language === "ar"
+        ||
+        language === "ur"
+    ) {
+
+        document.documentElement.dir = "rtl";
+
+    } else {
+
+        document.documentElement.dir = "ltr";
+
+    }
+
+
+    document.documentElement.lang = language;
+
+
+    document.getElementById("mapTitle").textContent =
+        text.title;
+
+
+    document
+        .querySelectorAll("[data-key]")
+        .forEach(function(element) {
+
+            const key =
+                element.getAttribute("data-key");
+
+
+            if (text[key]) {
+
+                element.textContent =
+                    text[key];
+
+            }
+
+        });
+
+
+    document.getElementById("backButton").textContent =
+        text.back;
+
+
+    document.title =
+        text.title + " - رفيق المناسك";
+
+}
+
+
+/* =========================================
+   الصوت
+========================================= */
+
+function speakKey(key) {
+
+    const language = getSelectedLanguage();
+
+    const text =
+        translations[language][key];
+
+
+    if (!text) {
+        return;
+    }
+
+
+    if (!("speechSynthesis" in window)) {
+        return;
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(text);
+
+
+    speech.lang =
+        voiceLanguages[language];
+
+
+    speech.rate = 0.85 * mapSetting("tts_speed", [0.25,0.5,1,1.5,2], 1);
+
+    speech.pitch = 1;
+
+    speech.volume = 1;
+
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+
+/* =========================================
+   فتح الخطوة
+========================================= */
+
+function openStep(step) {
+
+    localStorage.setItem(
+        "currentHajjStep",
+        step
+    );
+
+
+    localStorage.setItem(
+        "currentRitual",
+        "hajj"
+    );
+
+
+    window.location.href =
+        "hajj-step.html?step="
+        +
+        encodeURIComponent(step);
+
+}
+
+
+/* =========================================
+   الرجوع
+========================================= */
+
+function goBack() {
+
+    window.location.href =
+        "choose.html";
+
+}
+
+
+/* =========================================
+   تشغيل اللغة
+========================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    applyLanguage
+);
+
+
+function mapSetting(key, allowed, fallback){
+ const raw=localStorage.getItem(key); const n=raw===null?fallback:Number(raw);
+ return allowed.includes(n)?n:fallback;
+}
+function initMapControls(){
+ const lang=getSelectedLanguage();
+ const digits=v=>lang==='en'?String(v):String(v).replace(/[0-9]/g,d=>(lang==='ur'?'۰۱۲۳۴۵۶۷۸۹':'٠١٢٣٤٥٦٧٨٩')[Number(d)]).replace('.', '٫').replace('%','٪');
+ const labels={ar:['سرعة الصوت','تكبير الخط'],en:['Speech speed','Font size'],ur:['آواز کی رفتار','متن کا سائز']}[lang];
+ const configs=[['tts_speed',[.25,.5,1,1.5,2],1,'speedSummary','speedOptions','🔊 ',v=>digits(v),labels[0]],['app_font_size',[0,10,20,30,40,50,60],0,'fontSummary','fontOptions','A+ ',v=>digits(v+'%'),labels[1]]];
+ function render(){
+  const size=mapSetting('app_font_size',configs[1][1],0);
+  document.documentElement.style.setProperty('--app-font-scale',1+size/100);
+  document.documentElement.classList.toggle('large-map',size>0);
+  configs.forEach(([key,values,def,sid,oid,prefix,format,label])=>{
+   const summary=document.getElementById(sid), options=document.getElementById(oid), current=mapSetting(key,values,def);
+   summary.textContent=prefix+format(current);summary.setAttribute('aria-label',label+' '+format(current));options.replaceChildren();
+   values.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=format(v);b.setAttribute('aria-pressed',String(v===current));b.onclick=()=>{localStorage.setItem(key,String(v));summary.parentElement.open=false;render();summary.focus();};options.appendChild(b);});
+  });
+ }
+ document.querySelectorAll('.number').forEach((e,i)=>e.textContent=digits(i+1));
+ const back=document.getElementById('backButton');back.textContent=(lang==='en'?'← ':'→ ')+translations[lang].back;
+ const menus=[...document.querySelectorAll('.map-tools details')];
+ menus.forEach(m=>m.addEventListener('toggle',()=>{if(m.open)menus.filter(x=>x!==m).forEach(x=>x.open=false);}));
+ document.addEventListener('click',e=>menus.forEach(m=>{if(!m.contains(e.target))m.open=false;}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')menus.forEach(m=>m.open=false);});
+ render();
+}
+document.addEventListener('DOMContentLoaded',initMapControls);
+
+</script>
+
+</body>
+
+</html>

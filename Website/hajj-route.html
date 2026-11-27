@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفيق المناسك - خريطة الحج</title>
+
+<style>
+:root {
+  --green: #086453;
+  --gold: #cba152;
+  --cream: #f6efdf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--cream);
+  color: var(--green);
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* الشريط الأخضر */
+.top-bar {
+  width: 100%;
+  height: 64px;
+  background: var(--green);
+  color: white;
+  display: flex;
+  align-items: center;
+justify-content: center;
+	padding: 0 15px;
+}
+
+.top-title {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+  color: white;
+  font-size: 24px;
+}
+
+.top-back {
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 27px;
+}
+
+.top-placeholder {
+  width: 42px;
+}
+
+/* المنطقة فوق الخريطة */
+.intro {
+  width: min(1360px, 100%);
+  margin: auto;
+  padding: 15px 20px 10px;
+}
+
+.ritual-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ritual-heading h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.ritual-icon {
+  font-size: 25px;
+  color: var(--gold);
+}
+
+.summary {
+  margin: 9px 0 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* التعليمات */
+.instruction-row {
+  width: min(1360px, 100%);
+  margin: auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.instruction-row span {
+  flex: 1;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* الصوت */
+.sound {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  background: white;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  color: var(--green);
+  font-size: 13px;
+}
+
+.sound:hover {
+  background: #ffefc9;
+}
+
+/* الخريطة */
+.map-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--cream);
+}
+
+.map-container {
+  position: relative;
+  width: min(1360px, 100%);
+  margin: 0 auto;
+  direction: ltr;
+}
+
+.map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-steps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* أزرار الخطوات */
+.step-box {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 164px;
+  min-height: 42px;
+  padding: 4px 5px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  direction: rtl;
+  border: 1.5px solid var(--gold);
+  border-radius: 28px;
+  background: rgba(255,253,246,.97);
+  box-shadow: 0 3px 8px rgba(0,0,0,.16);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.step-box:hover,
+.step-box:focus-within {
+  background: #fff0cc;
+  z-index: 10;
+}
+
+.step-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--green);
+  text-decoration: none;
+}
+
+.step-number {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.step-text {
+  flex: 1;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.step-sound {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+}
+
+/* زر الرجوع إلى اختيار النسك */
+.footer {
+  padding: 18px;
+  text-align: center;
+}
+
+.back-button {
+  padding: 11px 24px;
+  border: 2px solid #b58e48;
+  border-radius: 28px;
+  background: linear-gradient(#f8e6b7, #e0bd72);
+  color: var(--green);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* ضبط العرض على الأجهزة الصغيرة */
+@media (max-width: 750px) {
+  .top-title {
+    font-size: 19px;
+  }
+
+  .ritual-heading h2 {
+    font-size: 21px;
+  }
+
+  .intro {
+    padding: 13px 14px 6px;
+  }
+
+  .instruction-row {
+    padding: 10px 14px;
+  }
+
+  .map-container {
+    width: 1100px;
+    max-width: none;
+    margin: 0;
+  }
+
+  .step-box {
+    width: 148px;
+  }
+
+  .step-text {
+    font-size: 11px;
+  }
+}
+
+/* إعدادات الوصول وتكبير الخريطة */
+.top-bar {
+  height: auto;
+  min-height: 64px;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 15px;
+}
+.top-title {
+  flex: 1 1 100%;
+  order: 3;
+  font-size: calc(24px * var(--app-font-scale, 1));
+  overflow-wrap: anywhere;
+}
+.top-back {
+  order: 0;
+  flex: none;
+}
+.access-options {
+  order: 1;
+  margin-inline-start: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.access-menu {
+  position: relative;
+}
+.access-pill {
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  padding: 9px 12px;
+  background: #f8e6b7e6;
+  color: var(--green);
+  cursor: pointer;
+  list-style: none;
+}
+.access-pill::-webkit-details-marker {
+  display: none;
+}
+.access-list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 5px);
+  z-index: 30;
+  background: #fffaf0;
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  padding: 6px;
+  min-width: 100%;
+}
+.access-list button {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--green);
+  padding: 8px 14px;
+  font: inherit;
+}
+.access-list button[aria-pressed="true"] {
+  background: #d6b66d;
+  font-weight: bold;
+}
+.ritual-heading h2 {
+  font-size: calc(25px * var(--app-font-scale, 1));
+}
+.summary,
+.instruction-row span {
+  font-size: calc(14px * var(--app-font-scale, 1));
+}
+.back-button {
+  font-size: calc(15px * var(--app-font-scale, 1));
+}
+.map-scroll {
+  direction: ltr;
+}
+.map-container {
+  width: calc(1360px * var(--app-font-scale, 1));
+  min-width: 100%;
+  max-width: none;
+}
+.step-box {
+  width: calc(164px * var(--app-font-scale, 1));
+}
+.step-text {
+  font-size: calc(12px * var(--app-font-scale, 1));
+}
+.step-number {
+  font-size: calc(12px * var(--app-font-scale, 1));
+  width: calc(27px * var(--app-font-scale, 1));
+  height: calc(27px * var(--app-font-scale, 1));
+}
+html[lang="en"] .step-box {
+  direction: ltr;
+}
+/* عنوان خطوات الحج بنفس تصميم اسم النسك الأصلي */
+.map-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.map-heading h2 {
+  min-width: 0;
+  margin: 0;
+  font-size: calc(25px * var(--app-font-scale, 1));
+}
+@media (max-width: 750px) {
+  .map-heading h2 {
+    font-size: calc(21px * var(--app-font-scale, 1));
+  }
+}
+.summary-row,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.summary-row .summary {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 750px) {
+  .top-title {
+    font-size: calc(19px * var(--app-font-scale, 1));
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- الشريط الأخضر -->
+<header class="top-bar">
+  <button type="button" class="top-back" id="topBack" onclick="goBack()">→</button>
+  <div class="access-options">
+    <details class="access-menu" id="speedControl"></details>
+    <details class="access-menu" id="fontControl"></details>
+  </div>
+
+  <h1 class="top-title" id="pageTitle">
+    خريطة مناسك الحج
+  </h1>
+
+</header>
+
+<!-- اسم النسك -->
+<section class="intro">
+  <div class="ritual-heading">
+    <div class="map-heading" id="mapHeading">
+      <span class="ritual-icon" aria-hidden="true">⌂</span>
+      <h2 id="mapHeadingText"></h2>
+      <button class="sound" id="mapHeadingSound" type="button">🔊</button>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <p class="summary" id="summary"></p>
+    <button class="sound" id="summarySound" type="button">🔊</button>
+  </div>
+</section>
+
+<!-- تعليمات الخريطة -->
+<div class="instruction-row">
+  <span id="instructionText"></span>
+
+  <button
+    class="sound"
+    id="instructionSound"
+    type="button"
+    aria-label="استماع للتعليمات"
+  >🔊</button>
+</div>
+
+<!-- الخريطة الأصلية -->
+<div class="map-scroll">
+  <div class="map-container">
+    <img
+      src="hajj-map.png"
+      class="map-image"
+      alt="خريطة مناسك الحج"
+    >
+
+    <div class="map-steps" id="mapSteps"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <button
+    type="button"
+    class="back-button"
+    id="backButton"
+  >
+    اختيار نوع النسك
+  </button>
+  <button class="sound" id="backSound" type="button">🔊</button>
+</div>
+
+<script>
+/* نوع الحج من رابط الصفحة */
+const params = new URLSearchParams(window.location.search);
+
+const requestedType =
+  params.get("type") ||
+  localStorage.getItem("hajjType") ||
+  "tamattu";
+
+const type = ["tamattu", "qiran", "ifrad"].includes(requestedType)
+  ? requestedType
+  : "tamattu";
+
+/* لغة الموقع */
+const savedLanguage =
+  localStorage.getItem("selectedLanguage") ||
+  localStorage.getItem("language") ||
+  "ar";
+
+const lang = ["ar", "en", "ur"].includes(savedLanguage)
+  ? savedLanguage
+  : "ar";
+
+localStorage.setItem("hajjType", type);
+
+/* النصوص واللغات */
+const translations = {
+  ar: {
+    page: "خريطة مناسك الحج",
+    instruction: "اضغطي على اسم الشعيرة داخل الخريطة لفتح خطواتها",
+    back: "اختيار نوع النسك",
+
+    types: {
+      tamattu: {
+        title: "التمتع",
+        summary: "عمرة أولًا ثم التحلل، ثم الإحرام بالحج في وقته.",
+        steps: [
+          "الإحرام للعمرة من الميقات",
+          "طواف العمرة",
+          "سعي العمرة",
+          "الحلق أو التقصير والتحلل",
+          "الإحرام للحج",
+          "المبيت بمنى",
+          "الوقوف بعرفة",
+          "المبيت بمزدلفة",
+          "رمي جمرة العقبة",
+          "الهدي",
+          "الحلق أو التقصير",
+          "طواف الإفاضة وسعي الحج",
+          "رمي الجمرات",
+          "طواف الوداع"
+        ]
+      },
+
+      qiran: {
+        title: "القِران",
+        summary: "الإحرام بالحج والعمرة معًا، والبقاء على الإحرام حتى التحلل.",
+        steps: [
+          "الإحرام بالحج والعمرة من الميقات",
+          "طواف القدوم",
+          "السعي بعد القدوم أو تأخيره",
+          "البقاء على الإحرام",
+          "المبيت بمنى",
+          "الوقوف بعرفة",
+          "المبيت بمزدلفة",
+          "رمي جمرة العقبة",
+          "الهدي",
+          "الحلق أو التقصير",
+          "طواف الإفاضة",
+          "رمي الجمرات",
+          "طواف الوداع"
+        ]
+      },
+
+      ifrad: {
+        title: "الإفراد",
+        summary: "الإحرام بالحج وحده وإتمام أعمال الحج.",
+        steps: [
+          "الإحرام للحج من الميقات",
+          "طواف القدوم",
+          "السعي إذا أُدّي بعد القدوم",
+          "البقاء على الإحرام",
+          "المبيت بمنى",
+          "الوقوف بعرفة",
+          "المبيت بمزدلفة",
+          "رمي جمرة العقبة",
+          "الحلق أو التقصير",
+          "طواف الإفاضة",
+          "السعي إذا لم يسبق أداؤه",
+          "رمي الجمرات",
+          "طواف الوداع"
+        ]
+      }
+    }
+  },
+
+  en: {
+    page: "Hajj Ritual Map",
+    instruction: "Tap a ritual name on the map to open its steps",
+    back: "Choose Hajj Type",
+
+    types: {
+      tamattu: {
+        title: "Tamattu",
+        summary: "Perform Umrah first, leave Ihram, then enter Ihram for Hajj.",
+        steps: [
+          "Ihram for Umrah",
+          "Umrah Tawaf",
+          "Umrah Sa'i",
+          "Trim hair and leave Ihram",
+          "Ihram for Hajj",
+          "Stay in Mina",
+          "Arafah",
+          "Muzdalifah",
+          "Jamrat Al-Aqabah",
+          "Hady",
+          "Shave or trim",
+          "Ifadah Tawaf and Hajj Sa'i",
+          "Stone the Jamarat",
+          "Farewell Tawaf"
+        ]
+      },
+
+      qiran: {
+        title: "Qiran",
+        summary: "Hajj and Umrah together with one Ihram.",
+        steps: [
+          "Ihram for Hajj and Umrah",
+          "Arrival Tawaf",
+          "Sa'i now or later",
+          "Remain in Ihram",
+          "Stay in Mina",
+          "Arafah",
+          "Muzdalifah",
+          "Jamrat Al-Aqabah",
+          "Hady",
+          "Shave or trim",
+          "Ifadah Tawaf",
+          "Stone the Jamarat",
+          "Farewell Tawaf"
+        ]
+      },
+
+      ifrad: {
+        title: "Ifrad",
+        summary: "Enter Ihram for Hajj alone.",
+        steps: [
+          "Ihram for Hajj",
+          "Arrival Tawaf",
+          "Sa'i if performed after arrival",
+          "Remain in Ihram",
+          "Stay in Mina",
+          "Arafah",
+          "Muzdalifah",
+          "Jamrat Al-Aqabah",
+          "Shave or trim",
+          "Ifadah Tawaf",
+          "Sa'i if not done earlier",
+          "Stone the Jamarat",
+          "Farewell Tawaf"
+        ]
+      }
+    }
+  },
+
+  ur: {
+    page: "حج کے مناسک کا نقشہ",
+    instruction: "تفصیلات دیکھنے کے لیے نقشے پر مرحلے کو دبائیں",
+    back: "حج کی قسم منتخب کریں",
+
+    types: {
+      tamattu: {
+        title: "تمتع",
+        summary: "پہلے عمرہ، پھر حج کا احرام۔",
+        steps: [
+          "عمرے کا احرام",
+          "عمرے کا طواف",
+          "عمرے کی سعی",
+          "حلق یا قصر اور احرام ختم",
+          "حج کا احرام",
+          "منیٰ میں قیام",
+          "عرفات",
+          "مزدلفہ",
+          "جمرہ عقبہ کی رمی",
+          "ہدی",
+          "حلق یا قصر",
+          "طواف افاضہ اور حج کی سعی",
+          "جمرات کی رمی",
+          "طواف وداع"
+        ]
+      },
+
+      qiran: {
+        title: "قران",
+        summary: "ایک احرام میں حج اور عمرہ۔",
+        steps: [
+          "حج اور عمرے کا احرام",
+          "طواف قدوم",
+          "سعی ابھی یا بعد میں",
+          "احرام میں رہنا",
+          "منیٰ میں قیام",
+          "عرفات",
+          "مزدلفہ",
+          "جمرہ عقبہ کی رمی",
+          "ہدی",
+          "حلق یا قصر",
+          "طواف افاضہ",
+          "جمرات کی رمی",
+          "طواف وداع"
+        ]
+      },
+
+      ifrad: {
+        title: "افراد",
+        summary: "صرف حج کا احرام۔",
+        steps: [
+          "حج کا احرام",
+          "طواف قدوم",
+          "اگر قدوم کے بعد سعی کی",
+          "احرام میں رہنا",
+          "منیٰ میں قیام",
+          "عرفات",
+          "مزدلفہ",
+          "جمرہ عقبہ کی رمی",
+          "حلق یا قصر",
+          "طواف افاضہ",
+          "اگر سعی پہلے نہ کی ہو",
+          "جمرات کی رمی",
+          "طواف وداع"
+        ]
+      }
+    }
+  }
+};
+
+/*
+  مفاتيح الروابط مع ملف hajj-step.html الحالي.
+  لا نغيّر صفحات الشرح في هذا التعديل.
+*/
+const stepKeys = {
+  tamattu: [
+    "ihram",
+    "arrival",
+    "sai",
+    "haircut",
+    "ihram",
+    "mina",
+    "arafah",
+    "muzdalifah",
+    "aqabah",
+    "hady",
+    "haircut",
+    "ifadah",
+    "tashreeq",
+    "farewell"
+  ],
+
+  qiran: [
+    "ihram",
+    "arrival",
+    "sai",
+    "ihram",
+    "mina",
+    "arafah",
+    "muzdalifah",
+    "aqabah",
+    "hady",
+    "haircut",
+    "ifadah",
+    "tashreeq",
+    "farewell"
+  ],
+
+  ifrad: [
+    "ihram",
+    "arrival",
+    "sai",
+    "ihram",
+    "mina",
+    "arafah",
+    "muzdalifah",
+    "aqabah",
+    "haircut",
+    "ifadah",
+    "sai",
+    "tashreeq",
+    "farewell"
+  ]
+};
+
+/*
+  أماكن الخطوات على الصورة الأصلية.
+  الإحداثيات بالنسب المئوية.
+*/
+const positions = {
+  tamattu: [
+    [12, 16],
+    [34, 18],
+    [54, 18],
+    [35, 73],
+    [12, 29],
+    [87, 18],
+    [17, 51],
+    [50, 51],
+    [79, 51],
+    [12, 83],
+    [35, 87],
+    [54, 83],
+    [72, 83],
+    [90, 83]
+  ],
+
+  qiran: [
+    [12, 16],
+    [34, 18],
+    [54, 18],
+    [12, 29],
+    [87, 18],
+    [17, 51],
+    [50, 51],
+    [79, 51],
+    [12, 83],
+    [35, 83],
+    [54, 83],
+    [72, 83],
+    [90, 83]
+  ],
+
+  ifrad: [
+    [12, 16],
+    [34, 18],
+    [54, 16],
+    [12, 29],
+    [87, 18],
+    [17, 51],
+    [50, 51],
+    [79, 51],
+    [35, 83],
+    [54, 83],
+    [54, 29],
+    [72, 83],
+    [90, 83]
+  ]
+};
+
+const words = translations[lang];
+const ritual = words.types[type];
+
+document.documentElement.lang = lang;
+document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+
+/* تعبئة بيانات الصفحة */
+const routeTitles = {
+  ar: { tamattu: "خريطة التمتع", qiran: "خريطة القِران", ifrad: "خريطة الإفراد" },
+  en: { tamattu: "Tamattu Map", qiran: "Qiran Map", ifrad: "Ifrad Map" },
+  ur: { tamattu: "تمتع کا نقشہ", qiran: "قران کا نقشہ", ifrad: "افراد کا نقشہ" }
+};
+const headingText = {
+  ar: "خطوات حج " + ritual.title,
+  en: ritual.title + " Hajj Steps",
+  ur: ritual.title + " حج کے مراحل"
+}[lang];
+document.getElementById("pageTitle").textContent = routeTitles[lang][type];
+document.getElementById("mapHeadingText").textContent = headingText;
+document.getElementById("mapHeading").dir = lang === "en" ? "ltr" : "rtl";
+document.getElementById("summary").textContent = ritual.summary;
+document.getElementById("instructionText").textContent = words.instruction;
+document.getElementById("backButton").textContent = words.back;
+
+document.title = routeTitles[lang][type] + " | رفيق المناسك";
+
+
+const speedValues = [0.25,0.5,1,1.5,2];
+const fontValues = [0,10,20,30,40,50,60];
+function readSetting(key, values, fallback) {
+  const v = Number(localStorage.getItem(key) ?? fallback);
+  return values.includes(v) ? v : fallback;
+}
+let routeSpeed = readSetting('tts_speed',speedValues,1);
+let routeFont = readSetting('app_font_size',fontValues,0);
+const accessLabels = {ar:['سرعة الصوت','تكبير الخط','رجوع','استماع إلى '],en:['Voice speed','Text size','Back','Listen to '],ur:['آواز کی رفتار','متن کا سائز','واپس','سنیں: ']}[lang];
+function localizedNumber(value) {
+  const digits = lang === 'ar' ? '٠١٢٣٤٥٦٧٨٩' : '۰۱۲۳۴۵۶۷۸۹';
+  return lang === 'en' ? String(value) : String(value).replace(/[0-9]/g,d=>digits[Number(d)]).replace('.', '٫');
+}
+function applyRouteFont() {
+  document.documentElement.style.setProperty("--app-font-scale", 1 + routeFont / 100);
+}
+
+/* القوائم البيضاوية وحفظ الاختيار */
+function setupControl(id, values, key, fallback, label, suffix, change) {
+  const menu = document.getElementById(id);
+  const summary = document.createElement("summary");
+  summary.className = "access-pill";
+  const list = document.createElement("div");
+  list.className = "access-list";
+  menu.append(summary, list);
+  function render() {
+    const current = readSetting(key, values, fallback);
+    summary.textContent = label + " " + localizedNumber(current) + suffix + " ▾";
+    list.replaceChildren();
+    for (const value of values) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = localizedNumber(value) + suffix;
+      button.setAttribute("aria-pressed", String(value === current));
+      button.onclick = () => {
+        localStorage.setItem(key, String(value));
+        change(value);
+        render();
+        menu.open = false;
+        summary.focus();
+      };
+      list.append(button);
+    }
+  }
+  render();
+  menu.addEventListener("toggle", () => {
+    if (menu.open) {
+      document.querySelectorAll(".access-menu").forEach(other => {
+        if (other !== menu) other.open = false;
+      });
+    }
+  });
+  window.addEventListener("storage", event => {
+    if (event.key === key) {
+      change(readSetting(key, values, fallback));
+      render();
+    }
+  });
+}
+setupControl("speedControl", speedValues, "tts_speed", 1, accessLabels[0], "×", value => {
+  routeSpeed = value;
+});
+setupControl("fontControl", fontValues, "app_font_size", 0, accessLabels[1], lang === "en" ? "%" : "٪", value => {
+  routeFont = value;
+  applyRouteFont();
+});
+applyRouteFont();
+document.addEventListener("click", event => {
+  document.querySelectorAll(".access-menu[open]").forEach(menu => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    document.querySelectorAll(".access-menu[open]").forEach(menu => {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    });
+  }
+});
+const topBack = document.getElementById("topBack");
+topBack.textContent = lang === "en" ? "←" : "→";
+topBack.setAttribute("aria-label", accessLabels[2]);
+for (const [id, text] of [
+  ["instructionSound", words.instruction],
+  ["summarySound", ritual.summary],
+  ["mapHeadingSound", headingText],
+  ["backSound", words.back]
+]) {
+  const button = document.getElementById(id);
+  button.setAttribute("aria-label", accessLabels[3] + text);
+  button.onclick = () => speak(text);
+}
+
+/* القراءة الصوتية */
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  utterance.lang = {
+    ar: "ar-SA",
+    en: "en-US",
+    ur: "ur-PK"
+  }[lang];
+
+  utterance.rate = 0.85 * routeSpeed;
+  speechSynthesis.speak(utterance);
+}
+
+
+document.getElementById("instructionSound").onclick =
+  () => speak(words.instruction);
+
+/* زر الرجوع */
+function goBack() {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  window.location.href = "hajj-types.html";
+}
+
+document.getElementById("backButton").onclick = goBack;
+
+/* إنشاء الخطوات فوق الصورة */
+const stepsLayer = document.getElementById("mapSteps");
+
+ritual.steps.forEach((name, index) => {
+  const point = positions[type][index];
+  const key = stepKeys[type][index];
+
+  if (!point || !key) return;
+
+  const box = document.createElement("div");
+  box.className = "step-box";
+
+  box.style.left = point[0] + "%";
+  box.style.top = point[1] + "%";
+
+  const link = document.createElement("a");
+  link.className = "step-link";
+
+  link.href =
+    "hajj-step.html?step=" +
+    encodeURIComponent(key) +
+    "&type=" +
+    encodeURIComponent(type) +
+    "&stage=" +
+    (index + 1);
+
+  link.setAttribute("aria-label", name);
+
+  link.onclick = () => {
+    localStorage.setItem("hajjType", type);
+    localStorage.setItem("currentStep", key);
+    localStorage.setItem("currentRitual", "hajj");
+  };
+
+  const number = document.createElement("span");
+  number.className = "step-number";
+  number.textContent = localizedNumber(index + 1);
+
+  const text = document.createElement("span");
+  text.className = "step-text";
+  text.textContent = name;
+
+  link.append(number, text);
+
+  const soundButton = document.createElement("button");
+  soundButton.className = "sound step-sound";
+  soundButton.type = "button";
+  soundButton.textContent = "🔊";
+
+  soundButton.setAttribute(
+    "aria-label",
+    accessLabels[3] + name
+  );
+
+  soundButton.onclick = () => speak(name);
+
+  box.append(link, soundButton);
+  stepsLayer.appendChild(box);
+});
+</script>
+</body>
+</html>

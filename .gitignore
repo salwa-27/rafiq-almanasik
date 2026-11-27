@@ -1,0 +1,25 @@
+# Private configuration
+config.php
+.env
+.env.*
+
+# PHP dependencies
+vendor/
+vendor.zip
+
+# Flutter generated files
+.dart_tool/
+build/
+.gradle/
+local.properties
+.flutter-plugins-dependencies
+
+# IDE files
+.idea/
+*.iml
+
+# Private backup
+rafiq-almanasik-final.zip
+
+# Unnecessary screenshots
+Mobile_App/lib/pages/img*.png

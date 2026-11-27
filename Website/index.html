@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>رفيق المناسك</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+
+            font-family: Tahoma, Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(0, 50, 40, 0.12),
+                    rgba(0, 40, 35, 0.18)
+                ),
+                url("backgrund.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            color: white;
+        }
+
+        .home {
+            width: 100%;
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            position: relative;
+
+            padding: 25px;
+        }
+
+
+        /* ==========================
+           اختيار اللغة
+        ========================== */
+
+        .language-area {
+            position: absolute;
+
+            top: 25px;
+            right: 30px;
+
+            width: 310px;
+
+            z-index: 100;
+        }
+
+        .language-selected {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 14px 20px;
+
+            border: none;
+            border-radius: 30px;
+
+            background: white;
+
+            color: #075f50;
+
+            font-size: 20px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.15);
+        }
+
+        .arrow {
+            font-size: 18px;
+
+            transition: 0.3s;
+        }
+
+        .language-menu {
+            width: 100%;
+
+            margin-top: 8px;
+
+            padding: 8px;
+
+            background: white;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 6px 20px
+                rgba(0, 0, 0, 0.18);
+
+            display: none;
+
+            overflow: hidden;
+        }
+
+        .language-menu.show {
+            display: block;
+        }
+
+        .language-item {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 10px;
+
+            padding: 8px 10px;
+
+            border-bottom:
+                1px solid
+                #eee6d7;
+        }
+
+        .language-item:last-child {
+            border-bottom: none;
+        }
+
+        .language-name {
+            flex: 1;
+
+            border: none;
+
+            background: transparent;
+
+            padding: 8px;
+
+            text-align: start;
+
+            color: #075f50;
+
+            font-size: 19px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .language-item:hover {
+            background: #f5f0e6;
+
+            border-radius: 15px;
+        }
+
+
+        /* مكبر كل لغة */
+
+        .language-sound {
+            width: 42px;
+            height: 42px;
+
+            min-width: 42px;
+
+            border: 2px solid #d6b66f;
+
+            border-radius: 50%;
+
+            background: #ffffff;
+
+            color: #075f50;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .language-sound:hover {
+            background: #075f50;
+            color: white;
+        }
+
+
+        /* ==========================
+           الشعار
+        ========================== */
+
+        .logo {
+            width: 250px;
+
+            max-width: 70%;
+
+            margin-top: 105px;
+        }
+
+
+        /* ==========================
+           أهلاً وسهلاً
+        ========================== */
+
+        .welcome-row {
+            margin-top: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 15px;
+        }
+
+        .welcome-row h1 {
+            font-size: 46px;
+
+            text-align: center;
+
+            text-shadow:
+                0 3px 10px
+                rgba(0, 0, 0, 0.55);
+        }
+
+
+        /* ==========================
+           زر ابدأ
+        ========================== */
+
+        .start-row {
+            margin-top: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            gap: 15px;
+        }
+
+        .start-button {
+            padding: 17px 60px;
+
+            border: 2px solid #d3ad60;
+
+            border-radius: 40px;
+
+            background: #08705b;
+
+            color: white;
+
+            font-size: 28px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 15px
+                rgba(0, 0, 0, 0.20);
+        }
+
+        .start-button:hover {
+            transform: scale(1.03);
+        }
+
+
+        /* ==========================
+           مكبر أهلاً + ابدأ
+        ========================== */
+
+        .sound-button {
+            width: 52px;
+            height: 52px;
+
+            min-width: 52px;
+
+            border: 2px solid #d3ad60;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color: #075f50;
+
+            font-size: 21px;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            box-shadow:
+                0 4px 12px
+                rgba(0, 0, 0, 0.18);
+        }
+
+        .sound-button:hover {
+            background: #08705b;
+            color: white;
+        }
+
+
+        /* ==========================
+           الجوال
+        ========================== */
+
+        @media (max-width: 700px) {
+
+            .language-area {
+                width: 260px;
+
+                right: 50%;
+
+                transform: translateX(50%);
+            }
+
+            .language-selected {
+                font-size: 17px;
+            }
+
+            .language-name {
+                font-size: 16px;
+            }
+
+            .logo {
+                width: 200px;
+
+                margin-top: 120px;
+            }
+
+            .welcome-row h1 {
+                font-size: 32px;
+            }
+
+            .start-button {
+                padding: 14px 40px;
+
+                font-size: 23px;
+            }
+
+            .sound-button {
+                width: 46px;
+                height: 46px;
+
+                min-width: 46px;
+            }
+        }
+    
+        /* أدوات التحكم في سهولة الوصول */
+        .home-settings {
+            align-self: flex-end;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            z-index: 101;
+        }
+        .home-settings details {
+            position: relative;
+        }
+        .home-settings summary, .home-options button {
+            background: #fffaf0;
+            color: #075f50;
+            border: 1px solid #d3ad60;
+            border-radius: 30px;
+            padding: 10px 15px;
+            font: bold 16px Tahoma, Arial, sans-serif;
+            cursor: pointer;
+        }
+        .home-options {
+            position: absolute;
+            inset-inline-end: 0;
+            top: 100%;
+            background: white;
+            border-radius: 18px;
+            padding: 8px;
+            display: grid;
+            gap: 5px;
+            min-width: 100%;
+        }
+        .home-options button[aria-pressed="true"] {
+            background: #d6b66d;
+        }
+        .language-area {
+            right: auto;
+            inset-inline-start: 30px;
+        }
+        .welcome-row, .start-row {
+            flex-wrap: wrap;
+            max-width: 100%;
+        }
+        .welcome-row h1 {
+            font-size: calc(clamp(32px, 5vw, 46px) * var(--home-scale, 1));
+        }
+        .start-button {
+            font-size: calc(clamp(23px, 3vw, 28px) * var(--home-scale, 1));
+            max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+        .language-name, .language-selected {
+            font-size: calc(17px * var(--home-scale, 1));
+            overflow-wrap: anywhere;
+        }
+        @media (max-width: 850px) {
+            .language-area {
+                position: relative;
+                inset: auto;
+                transform: none;
+                width: min(310px, 100%);
+                margin: 15px auto;
+            }
+            .home-settings {
+                align-self: center;
+                justify-content: center;
+            }
+            .logo {
+                margin-top: 30px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="home">
+    <!-- إعدادات الصوت والخط -->
+    <nav class="home-settings" id="homeSettings">
+        <details id="homeSpeed">
+            <summary></summary>
+            <div class="home-options"></div>
+        </details>
+        <details id="homeFont">
+            <summary></summary>
+            <div class="home-options"></div>
+        </details>
+    </nav>
+
+
+    <!-- ==========================
+         قائمة اختيار اللغة
+    =========================== -->
+
+    <div class="language-area">
+
+
+        <button
+            class="language-selected"
+            id="languageSelected"
+            onclick="toggleLanguageMenu()">
+
+            <span id="selectedLanguageName">
+                العربية
+            </span>
+
+            <span
+                class="arrow"
+                id="languageArrow">
+
+                ▼
+
+            </span>
+
+        </button>
+
+
+        <div
+            class="language-menu"
+            id="languageMenu">
+
+
+            <!-- العربية -->
+
+            <div class="language-item">
+
+                <button
+                    class="language-name"
+                    onclick="chooseLanguage('ar', 'العربية')">
+
+                    العربية
+
+                </button>
+
+                <button
+                    class="language-sound"
+                    onclick="playLanguage(event, 'العربية', 'ar-SA')">
+
+                    🔊
+
+                </button>
+
+            </div>
+
+
+            <!-- English -->
+
+            <div class="language-item">
+
+                <button
+                    class="language-name"
+                    onclick="chooseLanguage('en', 'English')">
+
+                    English
+
+                </button>
+
+                <button
+                    class="language-sound"
+                    onclick="playLanguage(event, 'English', 'en-US')">
+
+                    🔊
+
+                </button>
+
+            </div>
+
+
+            <!-- اردو -->
+
+            <div class="language-item">
+
+                <button
+                    class="language-name"
+                    onclick="chooseLanguage('ur', 'اردو')">
+
+                    اردو
+
+                </button>
+
+                <button
+                    class="language-sound"
+                    onclick="playLanguage(event, 'اردو', 'ur-PK')">
+
+                    🔊
+
+                </button>
+
+            </div>
+
+
+
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================
+         الشعار
+    =========================== -->
+
+    <img
+        src="logo2.svg"
+        class="logo"
+        alt="رفيق المناسك">
+
+
+    <!-- ==========================
+         الترحيب + المكبر
+    =========================== -->
+
+    <div class="welcome-row">
+
+        <h1
+            id="welcomeText"
+            data-i18n="welcome">
+
+            أهلاً وسهلاً بك
+
+        </h1>
+
+
+        <button
+            class="sound-button"
+            onclick="speakCurrentText('welcomeText')">
+
+            🔊
+
+        </button>
+
+    </div>
+
+
+    <!-- ==========================
+         ابدأ + المكبر
+    =========================== -->
+
+    <div class="start-row">
+
+
+        <button
+            class="start-button"
+            id="startButton"
+            onclick="startSite()">
+
+            <span
+                id="startText"
+                data-i18n="start">
+
+                ابدأ الآن
+
+            </span>
+
+        </button>
+
+
+        <!-- مكبر عند كلمة ابدأ -->
+
+        <button
+            class="sound-button"
+            onclick="speakCurrentText('startText')">
+
+            🔊
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<script src="language.js"></script>
+
+
+<script>
+
+    /* أسماء اللغات */
+
+    const languageNames = {
+
+        ar: "العربية",
+
+        en: "English",
+
+        ur: "اردو",
+
+
+    };
+
+
+    /* فتح وإغلاق قائمة اللغات */
+
+    function toggleLanguageMenu() {
+
+        const menu =
+            document.getElementById(
+                "languageMenu"
+            );
+
+
+        const arrow =
+            document.getElementById(
+                "languageArrow"
+            );
+
+
+        menu.classList.toggle(
+            "show"
+        );
+
+
+        if (
+            menu.classList.contains(
+                "show"
+            )
+        ) {
+
+            arrow.textContent =
+                "▲";
+        }
+        else {
+
+            arrow.textContent =
+                "▼";
+        }
+    }
+
+
+    /* اختيار اللغة */
+
+    function chooseLanguage(
+        lang,
+        name
+    ) {
+
+        /*
+           هذا يحفظ اللغة في localStorage
+           من خلال language.js
+        */
+
+        setLanguage(lang);
+        renderHomeSettings();
+
+
+        document.getElementById(
+            "selectedLanguageName"
+        ).textContent =
+            name;
+
+
+        document.getElementById(
+            "languageMenu"
+        ).classList.remove(
+            "show"
+        );
+
+
+        document.getElementById(
+            "languageArrow"
+        ).textContent =
+            "▼";
+    }
+
+
+    /* صوت اسم اللغة */
+
+    function playLanguage(
+        event,
+        text,
+        lang
+    ) {
+
+        /*
+           يمنع الضغط على المكبر
+           من اختيار اللغة
+        */
+
+        event.stopPropagation();
+
+
+        if (
+            !(
+                "speechSynthesis"
+                in window
+            )
+        ) {
+
+            return;
+        }
+
+
+        window.speechSynthesis.cancel();
+
+
+        const speech =
+            new SpeechSynthesisUtterance(
+                text
+            );
+
+
+        /*
+           كل اسم لغة ينطق
+           بصوت لغته
+        */
+
+        speech.lang =
+            lang;
+
+
+        speech.rate = 0.9 * homeSetting("tts_speed", [0.25, 0.5, 1, 1.5, 2], 1);
+
+
+        window.speechSynthesis.speak(
+            speech
+        );
+    }
+
+
+    /* صوت النص الحالي */
+
+    function speakCurrentText(
+        elementId
+    ) {
+
+        const text =
+            document.getElementById(
+                elementId
+            ).textContent.trim();
+
+
+        if (!("speechSynthesis" in window)) return;
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.lang = { ar: "ar-SA", en: "en-US", ur: "ur-PK" }[getLanguage()] || "ar-SA";
+        speech.rate = 0.85 * homeSetting("tts_speed", [0.25, 0.5, 1, 1.5, 2], 1);
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(speech);
+    }
+
+
+    /* زر ابدأ */
+
+    function startSite() {
+
+        window.location.href =
+            "choose.php";
+    }
+
+
+    /* عند فتح الصفحة */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            const savedLanguage =
+                getLanguage();
+
+
+            document.getElementById(
+                "selectedLanguageName"
+            ).textContent =
+                languageNames[
+                    savedLanguage
+                ]
+                ||
+                "العربية";
+
+
+            applyLanguage();
+        }
+    );
+
+
+    /* إغلاق القائمة عند الضغط خارجها */
+
+    document.addEventListener(
+        "click",
+        function(event) {
+
+            const area =
+                document.querySelector(
+                    ".language-area"
+                );
+
+
+            if (
+                !area.contains(
+                    event.target
+                )
+            ) {
+
+                document.getElementById(
+                    "languageMenu"
+                ).classList.remove(
+                    "show"
+                );
+
+
+                document.getElementById(
+                    "languageArrow"
+                ).textContent =
+                    "▼";
+            }
+        }
+    );
+
+
+    /* إعدادات مشتركة مع بقية صفحات الموقع */
+    function homeSetting(key, allowed, fallback) {
+        const raw = localStorage.getItem(key);
+        const value = raw === null ? fallback : Number(raw);
+        return allowed.includes(value) ? value : fallback;
+    }
+
+    function renderHomeSettings() {
+        const lang = getLanguage();
+        const labels = {
+            ar: ["سرعة الصوت", "تكبير الخط"],
+            en: ["Voice speed", "Font size"],
+            ur: ["آواز کی رفتار", "خط کا سائز"]
+        }[lang] || ["سرعة الصوت", "تكبير الخط"];
+        const number = (value) => String(value).replace(/[0-9]/g, digit => {
+            return lang === "ar" ? "٠١٢٣٤٥٦٧٨٩"[digit] :
+                lang === "ur" ? "۰۱۲۳۴۵۶۷۸۹"[digit] : digit;
+        }).replace(".", lang === "en" ? "." : "٫");
+        const configs = [
+            ["homeSpeed", "tts_speed", [0.25, 0.5, 1, 1.5, 2], 1],
+            ["homeFont", "app_font_size", [0, 10, 20, 30, 40, 50, 60], 0]
+        ];
+        configs.forEach(([id, key, values, fallback], index) => {
+            const menu = document.getElementById(id);
+            const current = homeSetting(key, values, fallback);
+            const label = value => number(index === 0 && value !== 1 && value !== 2 ? value.toFixed(2) : value) + (index === 1 ? (lang === "en" ? "%" : "٪") : "");
+            menu.querySelector("summary").textContent = labels[index] + " · " + label(current);
+            const options = menu.querySelector(".home-options");
+            options.replaceChildren();
+            values.forEach(value => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = label(value);
+                button.setAttribute("aria-pressed", String(value === current));
+                button.onclick = () => {
+                    localStorage.setItem(key, String(value));
+                    menu.open = false;
+                    renderHomeSettings();
+                    menu.querySelector("summary").focus();
+                };
+                options.append(button);
+            });
+        });
+        document.documentElement.style.setProperty("--home-scale", 1 + homeSetting("app_font_size", configs[1][2], 0) / 100);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        renderHomeSettings();
+        const menus = document.querySelectorAll(".home-settings details");
+        menus.forEach(menu => menu.addEventListener("toggle", () => {
+            if (menu.open) menus.forEach(other => { if (other !== menu) other.open = false; });
+        }));
+        document.addEventListener("click", event => {
+            menus.forEach(menu => { if (!menu.contains(event.target)) menu.open = false; });
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") menus.forEach(menu => { menu.open = false; });
+        });
+    });
+
+</script>
+
+
+</body>
+</html>

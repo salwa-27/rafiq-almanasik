@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>المواقيت وملابس الإحرام | رفيق المناسك</title>
+    <style>
+        /* إعدادات الصفحة */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Tahoma, Arial, sans-serif;
+            background: linear-gradient(#fffaf0ed, #f6efdfed), url("backgrund.jpg") center/cover fixed;
+            color: #075f50;
+            font-size: calc(16px * var(--scale, 1));
+        }
+        main {
+            width: min(1120px, 94%);
+            margin: auto;
+            padding: 26px 0 50px;
+        }
+        /* أدوات الوصول */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .settings {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .pill {
+            border: 1px solid #c89d4c;
+            border-radius: 30px;
+            background: #fff8e8dd;
+            color: #075f50;
+            padding: 9px 13px;
+            font: inherit;
+            cursor: pointer;
+        }
+        details {
+            position: relative;
+        }
+        .options {
+            position: absolute;
+            inset-inline-end: 0;
+            z-index: 5;
+            background: #fffdf7;
+            border: 1px solid #c89d4c;
+            border-radius: 16px;
+            padding: 6px;
+            min-width: 100%;
+            box-shadow: 0 4px 12px #0002;
+        }
+        .options button {
+            display: block;
+            width: 100%;
+            border: 0;
+            border-radius: 20px;
+            background: transparent;
+            color: #075f50;
+            font: inherit;
+            padding: 8px;
+            cursor: pointer;
+        }
+        .options button[aria-pressed="true"] {
+            background: #e8cc90;
+        }
+        /* العناوين والبطاقات */
+        .top {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        h1 {
+            font-size: calc(clamp(27px, 4vw, 44px) * var(--scale, 1));
+            margin: 10px;
+        }
+        .intro {
+            font-size: calc(clamp(16px, 2vw, 20px) * var(--scale, 1));
+            line-height: 1.8;
+            margin: 8px auto;
+            max-width: 850px;
+        }
+        .notice {
+            background: #fff;
+            border: 1px solid #d6b66d;
+            border-radius: 18px;
+            padding: 15px 20px;
+            margin: 18px auto;
+            line-height: 1.8;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: #ffffffef;
+            border: 2px solid #d6b66d;
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 5px 16px #00000013;
+            overflow-wrap: anywhere;
+        }
+        .card h2 {
+            font-size: calc(22px * var(--scale, 1));
+            margin: 0;
+        }
+        .head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .sound {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            border: 2px solid #c89d4c;
+            background: white;
+            color: #075f50;
+            font-size: 20px;
+            cursor: pointer;
+            flex: none;
+        }
+        .detail {
+            line-height: 1.8;
+            margin: 12px 0;
+        }
+        .detail > div {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 8px 0;
+        }
+        .detail > div > span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        .actions, .head {
+            flex-wrap: wrap;
+        }
+        .map {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        html[data-large-font="true"] .cards {
+            grid-template-columns: 1fr;
+        }
+        .detail b {
+            color: #66481a;
+        }
+        .actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .map, .back {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 0;
+            border-radius: 26px;
+            padding: 11px 16px;
+            background: #075f50;
+            color: white;
+            font: bold 0.94em Tahoma, Arial;
+            cursor: pointer;
+            text-align: center;
+        }
+        .map {
+            flex: 1;
+        }
+        .map:hover, .back:hover {
+            background: #064b40;
+        }
+        .foot {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+        }
+        /* العرض المدمج داخل المناسك */
+        body.embedded {
+            background: transparent;
+        }
+        body.embedded main {
+            width: 100%;
+            padding: 10px;
+        }
+        body.embedded .top,
+        body.embedded .foot,
+        body.embedded .toolbar {
+            display: none;
+        }
+        body.embedded .cards {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 10px;
+        }
+        body.embedded .card {
+            padding: 14px;
+            box-shadow: none;
+        }
+        @media (max-width: 520px) {
+            main {
+                width: 92%;
+                padding-top: 16px;
+            }
+            .card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <nav class="toolbar">
+        <button class="pill" id="arrowBack" onclick="goBack()"></button>
+        <div class="settings">
+            <details id="speedMenu">
+                <summary class="pill" id="speedLabel"></summary>
+                <div class="options" id="speedOptions"></div>
+            </details>
+            <details id="fontMenu">
+                <summary class="pill" id="fontLabel"></summary>
+                <div class="options" id="fontOptions"></div>
+            </details>
+        </div>
+    </nav>
+    <header class="top">
+        <h1 id="title"></h1>
+        <button class="sound" onclick="speak(t.title)">🔊</button>
+        <p class="intro" id="intro"></p>
+        <button class="sound" id="introSound" onclick="speak(t.intro)">🔊</button>
+        <div class="notice" id="notice"></div>
+        <button class="sound" id="noticeSound" onclick="speak(t.notice)">🔊</button>
+    </header>
+    <section class="cards" id="miqatCards"></section>
+    <div class="foot">
+        <button class="back" id="backBtn" onclick="goBack()"></button>
+        <button class="sound" onclick="speak(t.back)">🔊</button>
+    </div>
+</main>
+<script>
+    /* الترجمات */
+    const texts = {
+        ar: {
+            title: "المواقيت المكانية",
+            intro: "الميقات هو الحد المكاني الذي يُحرم منه من أراد الحج أو العمرة بحسب الجهة التي يأتي منها.",
+            notice: "من كان دون المواقيت فإحرامه من مكانه، ومن كان داخل الحرم وأراد العمرة فيخرج إلى الحل للإحرام. ومن مرّ بميقات مريدًا الحج أو العمرة يُحرم منه أو مما يحاذيه.",
+            back: "رجوع",
+            location: "الموقع",
+            people: "لمن؟",
+            shops: "محلات الإحرام ومستلزمات العمرة قرب هذا الميقات",
+            map: "موقع الميقات",
+            speed: "سرعة الصوت",
+            font: "تكبير الخط",
+            listen: "استمع",
+            items: [
+                ["ذو الحليفة (أبيار علي)", "جنوب غرب المدينة المنورة", "أهل المدينة ومن قدم من طريق المدينة"],
+                ["الجحفة (رابغ)", "قرب رابغ غرب مكة", "أهل الشام ومصر وشمال أفريقيا ومن قدم من جهة الساحل"],
+                ["قرن المنازل (السيل الكبير)", "شرق مكة المكرمة", "أهل نجد ومن قدم من جهة الشرق"],
+                ["يلملم (السعدية)", "جنوب مكة المكرمة", "أهل اليمن ومن قدم من جهتها"],
+                ["ذات عرق", "شمال شرق مكة المكرمة", "أهل العراق ومن قدم من جهتها"]
+            ]
+        },
+        en: {
+            title: "Miqat Locations",
+            intro: "A miqat is the boundary where a pilgrim entering Hajj or Umrah ihram follows the route they are travelling from.",
+            notice: "People inside the miqat boundaries enter ihram from where they are, except those inside the Haram intending Umrah, who go outside the Haram boundary to enter ihram. Travellers intending Hajj or Umrah enter ihram at the miqat or when aligned with it.",
+            back: "Back",
+            location: "Location",
+            people: "For whom?",
+            shops: "Ihram clothing and Umrah supplies near this miqat",
+            map: "Miqat location",
+            speed: "Speech speed",
+            font: "Font size",
+            listen: "Listen",
+            items: [
+                ["Dhul Hulayfah (Abyar Ali)", "Southwest of Madinah", "Residents of Madinah and travellers on the Madinah route"],
+                ["Al Juhfah (Rabigh)", "Near Rabigh, west of Makkah", "People coming from the Levant, Egypt, North Africa, and the coastal route"],
+                ["Qarn Al Manazil (Al Sail Al Kabir)", "East of Makkah", "People of Najd and travellers from the east"],
+                ["Yalamlam (Al Sa'diyyah)", "South of Makkah", "People of Yemen and travellers from the south"],
+                ["Dhat Irq", "Northeast of Makkah", "People of Iraq and travellers from that direction"]
+            ]
+        },
+        ur: {
+            title: "مواقیتِ مکانی",
+            intro: "میقات وہ مکانی حد ہے جہاں سے حج یا عمرہ کا ارادہ رکھنے والا اپنے آنے کے راستے کے مطابق احرام باندھتا ہے۔",
+            notice: "میقات کے اندر رہنے والے اپنی جگہ سے احرام باندھتے ہیں، البتہ حدودِ حرم کے اندر عمرہ کا ارادہ رکھنے والے احرام کے لیے حدودِ حرم سے باہر جائیں۔ حج یا عمرہ کی نیت سے میقات سے گزرنے والے وہیں یا اس کے محاذات سے احرام باندھیں۔",
+            back: "واپس",
+            location: "مقام",
+            people: "کن کے لیے؟",
+            shops: "اس میقات کے قریب احرام اور عمرہ کی ضروریات کی دکانیں",
+            map: "میقات کا مقام",
+            speed: "آواز کی رفتار",
+            font: "متن کا سائز",
+            listen: "سنیں",
+            items: [
+                ["ذوالحلیفہ (ابیار علی)", "مدینہ منورہ کے جنوب مغرب میں", "اہلِ مدینہ اور مدینہ کے راستے سے آنے والے"],
+                ["جحفہ (رابغ)", "مکہ کے مغرب میں رابغ کے قریب", "شام، مصر، شمالی افریقہ اور ساحلی راستے سے آنے والے"],
+                ["قرن المنازل (السيل الکبیر)", "مکہ کے مشرق میں", "اہلِ نجد اور مشرق کی طرف سے آنے والے"],
+                ["یلملم (السعدیہ)", "مکہ کے جنوب میں", "اہلِ یمن اور جنوب کی طرف سے آنے والے"],
+                ["ذاتِ عرق", "مکہ کے شمال مشرق میں", "اہلِ عراق اور اس سمت سے آنے والے"]
+            ]
+        }
+    };
+
+    /* اللغة والإعدادات المشتركة */
+    const query = new URLSearchParams(location.search);
+    const requested = query.get("lang") || localStorage.getItem("selectedLanguage") || "ar";
+    const lang = ["ar", "en", "ur"].includes(requested) ? requested : "ar";
+    const t = texts[lang];
+    const speeds = [0.25, 0.5, 1, 1.5, 2];
+    const fonts = [0, 10, 20, 30, 40, 50, 60];
+    const embedded = query.get("embed") === "1";
+    document.body.classList.toggle("embedded", embedded);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+
+    function readSetting(key, values, fallback) {
+        const raw = localStorage.getItem(key);
+        const value = raw === null ? fallback : Number(raw);
+        return values.includes(value) ? value : fallback;
+    }
+
+    function numberLabel(value) {
+        return new Intl.NumberFormat(lang === "ar" ? "ar-SA" : lang === "ur" ? "ur-PK-u-nu-arabext" : "en-US", {maximumFractionDigits: 2}).format(value);
+    }
+
+    function renderMenu(id, labelId, label, key, values, fallback, suffix) {
+        const menu = document.getElementById(id);
+        const selected = readSetting(key, values, fallback);
+        document.getElementById(labelId).textContent = label + " " + numberLabel(selected) + suffix;
+        menu.replaceChildren();
+        values.forEach(value => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = numberLabel(value) + suffix;
+            button.setAttribute("aria-pressed", String(value === selected));
+            button.onclick = () => {
+                localStorage.setItem(key, String(value));
+                menu.closest("details").open = false;
+                applySettings();
+                document.getElementById(labelId).focus();
+            };
+            menu.append(button);
+        });
+    }
+
+    function applySettings() {
+        const font = readSetting("app_font_size", fonts, 0);
+        document.documentElement.style.setProperty("--scale", String(1 + font / 100));
+        document.documentElement.dataset.largeFont = String(font >= 30);
+        renderMenu("speedOptions", "speedLabel", t.speed, "tts_speed", speeds, 1, "×");
+        renderMenu("fontOptions", "fontLabel", t.font, "app_font_size", fonts, 0, "%");
+    }
+
+    function goBack() {
+        if (history.length > 1) {
+            history.back();
+        } else {
+            location.href = "choose.php";
+        }
+    }
+
+    /* القراءة الصوتية */
+    function speak(text) {
+        if (!("speechSynthesis" in window)) return;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = {ar: "ar-SA", en: "en-US", ur: "ur-PK"}[lang];
+        utterance.rate = 0.9 * readSetting("tts_speed", speeds, 1);
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utterance);
+    }
+
+    function soundButton(text) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "sound";
+        button.textContent = "🔊";
+        button.setAttribute("aria-label", t.listen + ": " + text);
+        button.onclick = () => speak(text);
+        return button;
+    }
+
+    /* خرائط المواقيت والمحلات */
+    const mapNames = [
+        "Masjid Dhul Hulayfah Abyar Ali Madinah",
+        "Masjid Miqat Al Juhfah",
+        "Miqat Qarn Al Manazil Al Sail Al Kabir",
+        "Miqat Yalamlam Al Sadiyyah",
+        "Miqat Dhat Irq"
+    ];
+
+    function mapAction(label, search, spokenText) {
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        const link = document.createElement("a");
+        link.className = "map";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(search);
+        link.textContent = label;
+        actions.append(link, soundButton(spokenText));
+        return actions;
+    }
+
+    function detailLine(label, value) {
+        const row = document.createElement("div");
+        const bold = document.createElement("b");
+        bold.textContent = label + ": ";
+        const content = document.createElement("span");
+        content.append(bold, document.createTextNode(value));
+        row.append(content, soundButton(label + ": " + value));
+        return row;
+    }
+
+    function renderCards() {
+        const area = document.getElementById("miqatCards");
+        area.replaceChildren();
+        t.items.forEach(([name, place, people], index) => {
+            const card = document.createElement("article");
+            card.className = "card";
+            const head = document.createElement("div");
+            head.className = "head";
+            const heading = document.createElement("h2");
+            heading.textContent = name;
+            head.append(heading, soundButton(name));
+            const detail = document.createElement("div");
+            detail.className = "detail";
+            detail.append(detailLine(t.location, place), detailLine(t.people, people));
+            card.append(
+                head,
+                detail,
+                mapAction(t.map, mapNames[index] + " Saudi Arabia", t.map),
+                mapAction(t.shops, "Ihram clothing shops near " + mapNames[index] + " Saudi Arabia", t.shops)
+            );
+            area.append(card);
+        });
+    }
+
+    /* تشغيل الصفحة */
+    document.getElementById("title").textContent = t.title;
+    document.getElementById("intro").textContent = t.intro;
+    document.getElementById("notice").textContent = t.notice;
+    document.getElementById("backBtn").textContent = t.back;
+    document.getElementById("arrowBack").textContent = lang === "en" ? "←" : "→";
+    document.getElementById("arrowBack").setAttribute("aria-label", t.back);
+    document.querySelector(".top .sound").setAttribute("aria-label", t.listen + ": " + t.title);
+    document.querySelector(".foot .sound").setAttribute("aria-label", t.listen + ": " + t.back);
+    document.getElementById("introSound").setAttribute("aria-label", t.listen + ": " + t.intro);
+    document.getElementById("noticeSound").setAttribute("aria-label", t.listen + ": " + t.notice);
+    renderCards();
+    applySettings();
+    window.addEventListener("storage", event => {
+        if (["tts_speed", "app_font_size"].includes(event.key)) applySettings();
+    });
+    document.addEventListener("click", event => {
+        document.querySelectorAll(".settings details[open]").forEach(menu => {
+            if (!menu.contains(event.target)) menu.open = false;
+        });
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            document.querySelectorAll(".settings details[open]").forEach(menu => {
+                menu.open = false;
+            });
+        }
+    });
+</script>
+</body>
+</html>

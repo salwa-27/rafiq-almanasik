@@ -1,0 +1,3591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>رفيق المناسك - الحساب</title>
+
+<style>
+
+/* =========================================
+   إعدادات عامة
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: Tahoma, Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(255, 250, 240, 0.80),
+            rgba(244, 233, 208, 0.84)
+        ),
+        url("background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+
+    color: #173e36;
+}
+
+
+/* =========================================
+   البطاقة
+========================================= */
+
+.account-card {
+    width: 780px;
+    max-width: 100%;
+
+    background: rgba(255, 253, 247, 0.97);
+
+    border: 2px solid #c79b48;
+    border-radius: 35px;
+
+    padding: 35px 45px 40px;
+
+    box-shadow:
+        0 15px 45px
+        rgba(55, 42, 20, 0.22);
+}
+
+
+/* =========================================
+   الشعار
+========================================= */
+
+.logo-area {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.logo {
+    width: 155px;
+    max-width: 45%;
+}
+
+
+/* =========================================
+   العنوان
+========================================= */
+
+.title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 28px;
+}
+
+.title-row h1 {
+    color: #075f50;
+
+    font-size: calc(34px * var(--app-font-scale, 1));
+
+    text-align: center;
+}
+
+
+/* =========================================
+   الحقول
+========================================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 20px;
+}
+
+.field {
+    width: 100%;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+}
+
+.label-text {
+    color: #075f50;
+
+    font-size: calc(17px * var(--app-font-scale, 1));
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border:
+        2px solid #d9bd82;
+
+    border-radius: 16px;
+
+    background: #fffdf8;
+
+    color: #173e36;
+
+    font-family: inherit;
+    font-size: calc(17px * var(--app-font-scale, 1));
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: #08705b;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(8, 112, 91, 0.10);
+}
+
+
+/* =========================================
+   تنبيه البريد الإلكتروني
+========================================= */
+
+.email-notice {
+    margin-top: 10px;
+
+    padding: 12px 14px;
+
+    border:
+        1px solid #d6b66d;
+
+    border-radius: 14px;
+
+    background: #fff8e8;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.email-notice-icon {
+    font-size: calc(20px * var(--app-font-scale, 1));
+}
+
+.email-notice-text {
+    flex: 1;
+
+    color: #6b5631;
+
+    font-size: calc(14px * var(--app-font-scale, 1));
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   الجنس
+========================================= */
+
+.gender-area {
+    display: flex;
+    gap: 12px;
+}
+
+.gender-choice {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.gender-choice label {
+    flex: 1;
+
+    min-height: 50px;
+
+    border:
+        2px solid #d9bd82;
+
+    border-radius: 16px;
+
+    background: #fffdf8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    color: #075f50;
+
+    font-size: calc(16px * var(--app-font-scale, 1));
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.gender-choice input {
+    width: auto;
+    accent-color: #08705b;
+}
+
+
+/* =========================================
+   ملاحظة كلمة المرور
+========================================= */
+
+.password-note-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+    padding: 12px 15px;
+
+    background: #f8f3e8;
+
+    border-radius: 15px;
+}
+
+.password-note {
+    flex: 1;
+
+    color: #665b49;
+
+    font-size: calc(14px * var(--app-font-scale, 1));
+    line-height: 1.8;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   المكبر
+========================================= */
+
+.sound-button {
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+
+    border:
+        2px solid #d3ad60;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #075f50;
+
+    font-size: calc(16px * var(--app-font-scale, 1));
+
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow:
+        0 3px 9px
+        rgba(0,0,0,0.10);
+
+    transition: 0.2s;
+}
+
+.sound-button:hover {
+    background: #08705b;
+    color: white;
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   الأزرار
+========================================= */
+
+.main-action-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 24px;
+}
+
+.main-button {
+    flex: 1;
+
+    padding: 15px 25px;
+
+    border:
+        2px solid #cba152;
+
+    border-radius: 35px;
+
+    background: #08705b;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: calc(20px * var(--app-font-scale, 1));
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0,0,0,0.14);
+
+    transition: 0.2s;
+}
+
+.main-button:hover {
+    background: #075f50;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =========================================
+   الروابط
+========================================= */
+
+.account-link-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-top: 22px;
+
+    color: #665b49;
+
+    font-size: calc(16px * var(--app-font-scale, 1));
+}
+
+.text-link,
+.back-button {
+    border: none;
+
+    background: transparent;
+
+    color: #08705b;
+
+    font-family: inherit;
+
+    font-size: calc(16px * var(--app-font-scale, 1));
+    font-weight: bold;
+
+    text-decoration: underline;
+
+    cursor: pointer;
+}
+
+.text-link:hover,
+.back-button:hover {
+    color: #c08d35;
+}
+
+.back-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    margin-top: 18px;
+}
+
+
+/* =========================================
+   الرسائل
+========================================= */
+
+.message {
+    display: none;
+
+    margin-top: 18px;
+
+    padding: 13px 15px;
+
+    border-radius: 14px;
+
+    font-size: calc(15px * var(--app-font-scale, 1));
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+.message.error {
+    background: #fff0ed;
+
+    color: #a92b27;
+
+    border:
+        1px solid #efc4bf;
+}
+
+.message.success {
+    background: #edf8f2;
+
+    color: #075f50;
+
+    border:
+        1px solid #b8ddcf;
+}
+
+
+/* =========================================
+   التحقق
+========================================= */
+
+.verification-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    color: #665b49;
+
+    font-size: calc(16px * var(--app-font-scale, 1));
+    line-height: 1.9;
+
+    text-align: center;
+
+    margin-bottom: 23px;
+}
+
+.code-input {
+    max-width: 400px;
+
+    display: block;
+
+    margin: auto;
+
+    text-align: center;
+
+    direction: ltr;
+
+    font-size: calc(28px * var(--app-font-scale, 1));
+    font-weight: bold;
+
+    letter-spacing: 10px;
+}
+
+
+/* =========================================
+   الصفحات الداخلية
+========================================= */
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+
+/* =========================================
+   الجوال
+========================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 18px 12px;
+    }
+
+    .account-card {
+        padding:
+            28px 20px 32px;
+
+        border-radius: 27px;
+    }
+
+    .logo {
+        width: 130px;
+    }
+
+    .title-row h1 {
+        font-size: calc(27px * var(--app-font-scale, 1));
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .gender-area {
+        flex-direction: column;
+    }
+
+    .main-button {
+        font-size: calc(18px * var(--app-font-scale, 1));
+    }
+
+    .code-input {
+        font-size: calc(23px * var(--app-font-scale, 1));
+        letter-spacing: 7px;
+    }
+}
+
+
+/* إعدادات سهولة الوصول */
+.account-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+.account-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.account-pill {
+    border: 1px solid #c79b48;
+    border-radius: 30px;
+    background: #f5e8cb;
+    color: #075f50;
+    padding: 9px 12px;
+    font: inherit;
+    cursor: pointer;
+}
+.account-menu {
+    position: relative;
+}
+.account-menu summary {
+    list-style: none;
+}
+.account-menu summary::-webkit-details-marker {
+    display: none;
+}
+.account-menu-list {
+    position: absolute;
+    inset-inline-end: 0;
+    z-index: 20;
+    min-width: 100%;
+    padding: 6px;
+    background: #fffdf8;
+    border: 1px solid #c79b48;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px #0002;
+}
+.account-menu-list button {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: #075f50;
+    padding: 8px;
+    font: inherit;
+    cursor: pointer;
+}
+.account-menu-list button[aria-pressed="true"] {
+    background: #e7cc91;
+}
+.field, .main-button, .gender-choice, .label-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+    .account-options {
+        justify-content: flex-end;
+    }
+}
+html[data-large-account-font="true"] .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+html[data-large-account-font="true"] .gender-area {
+    flex-direction: column;
+}
+</style>
+</head>
+
+
+<body>
+
+
+<div class="account-card">
+    <!-- الرجوع وإعدادات الصوت والخط -->
+    <nav class="account-tools" id="accountTools">
+        <button type="button" class="account-pill" id="accountBack"></button>
+        <div class="account-options">
+            <details class="account-menu" id="accountSpeedMenu">
+                <summary class="account-pill" id="accountSpeedLabel"></summary>
+                <div class="account-menu-list" id="accountSpeedList"></div>
+            </details>
+            <details class="account-menu" id="accountFontMenu">
+                <summary class="account-pill" id="accountFontLabel"></summary>
+                <div class="account-menu-list" id="accountFontList"></div>
+            </details>
+        </div>
+    </nav>
+
+
+    <!-- الشعار -->
+
+    <div class="logo-area">
+
+        <img
+            src="logo2.svg"
+            class="logo"
+            alt="رفيق المناسك">
+
+    </div>
+
+
+
+    <!-- =========================================
+         إنشاء حساب
+    ========================================== -->
+
+    <section
+        class="view active"
+        id="signupView">
+
+
+        <div class="title-row">
+
+            <h1 id="signupTitle">
+                إنشاء حساب
+            </h1>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('signupTitle')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <!-- اسم المستخدم -->
+
+            <div class="field">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="usernameLabel">
+                        اسم المستخدم
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('usernameLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+                <input
+                    type="text"
+                    id="signupUsername"
+                    autocomplete="username">
+
+            </div>
+
+
+
+            <!-- البريد الإلكتروني -->
+
+            <div class="field">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="emailLabel">
+                        البريد الإلكتروني
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('emailLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    autocomplete="email">
+
+
+                <!-- تنبيه الإيميل -->
+
+                <div class="email-notice">
+
+                    <span class="email-notice-icon">
+                        ⚠️
+                    </span>
+
+                    <span
+                        class="email-notice-text"
+                        id="emailNotice">
+
+                        يرجى إدخال بريد إلكتروني صحيح، ثم تأكيده في الحقل التالي.
+
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('emailNotice')">
+                        🔊
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- تأكيد البريد الإلكتروني -->
+            <div class="field">
+                <div class="field-label">
+                    <span class="label-text" id="confirmEmailLabel">تأكيد البريد الإلكتروني</span>
+                    <button type="button" class="sound-button" onclick="speakById('confirmEmailLabel')">🔊</button>
+                </div>
+                <input type="email" id="confirmEmail" autocomplete="email">
+            </div>
+
+            <!-- رقم الجوال -->
+            <div class="field">
+                <div class="field-label">
+                    <span class="label-text" id="phoneLabel">رقم الجوال</span>
+                    <button type="button" class="sound-button" onclick="speakById('phoneLabel')">🔊</button>
+                </div>
+                <input type="tel" id="signupPhone" autocomplete="tel" inputmode="tel">
+            </div>
+
+
+            <!-- تاريخ الميلاد -->
+
+            <div class="field">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="birthDateLabel">
+                        تاريخ الميلاد
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('birthDateLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+                <input
+                    type="date"
+                    id="birthDate">
+
+            </div>
+
+
+
+            <!-- الجنس -->
+
+            <div class="field">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="genderLabel">
+                        الجنس
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('genderLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+
+                <div class="gender-area">
+
+
+                    <div class="gender-choice">
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="male">
+
+                            <span id="maleText">
+                                ذكر
+                            </span>
+
+                        </label>
+
+                        <button
+                            type="button"
+                            class="sound-button"
+                            onclick="speakById('maleText')">
+                            🔊
+                        </button>
+
+                    </div>
+
+
+                    <div class="gender-choice">
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="female">
+
+                            <span id="femaleText">
+                                أنثى
+                            </span>
+
+                        </label>
+
+                        <button
+                            type="button"
+                            class="sound-button"
+                            onclick="speakById('femaleText')">
+                            🔊
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- كلمة المرور -->
+
+            <div class="field">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="signupPasswordLabel">
+                        كلمة المرور
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('signupPasswordLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    autocomplete="new-password">
+
+            </div>
+
+
+
+            <!-- تأكيد كلمة المرور -->
+
+            <div class="field">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="confirmPasswordLabel">
+                        تأكيد كلمة المرور
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('confirmPasswordLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    autocomplete="new-password">
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- شروط كلمة المرور -->
+
+        <div class="password-note-row">
+
+            <div
+                class="password-note"
+                id="passwordNote">
+
+                يجب أن تحتوي كلمة المرور على
+                8 أحرف على الأقل، ورقم واحد،
+                ورمز خاص واحد على الأقل.
+
+            </div>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('passwordNote')">
+                🔊
+            </button>
+
+        </div>
+
+
+
+        <div
+            class="message error"
+            id="signupError">
+        </div>
+
+
+
+        <!-- زر إنشاء الحساب -->
+
+        <div class="main-action-row">
+
+            <button
+                type="button"
+                class="main-button"
+                id="createAccountButton"
+                onclick="createAccount()">
+
+                إنشاء حساب
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('createAccountButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+
+        <!-- تسجيل الدخول -->
+
+        <div class="account-link-row">
+
+            <span id="alreadyAccountText">
+                لديك حساب بالفعل؟
+            </span>
+
+            <button
+                type="button"
+                class="text-link"
+                id="goLoginButton"
+                onclick="showView('loginView')">
+
+                تسجيل الدخول
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('goLoginButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         تسجيل الدخول
+    ========================================== -->
+
+    <section
+        class="view"
+        id="loginView">
+
+
+        <div class="title-row">
+
+            <h1 id="loginTitle">
+                تسجيل الدخول
+            </h1>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('loginTitle')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <div class="field full">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="loginEmailLabel">
+                        البريد الإلكتروني أو رقم الهاتف
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('loginEmailLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+                <input
+                    type="text"
+                    id="loginEmail"
+                    autocomplete="username"
+                    inputmode="email">
+
+            </div>
+
+
+
+            <div class="field full">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="loginPasswordLabel">
+                        كلمة المرور
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('loginPasswordLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    autocomplete="current-password">
+
+            </div>
+
+
+        </div>
+
+
+        <div
+            class="message error"
+            id="loginError">
+        </div>
+
+
+        <div class="main-action-row">
+
+            <button
+                type="button"
+                class="main-button"
+                id="loginButton"
+                onclick="loginAccount()">
+
+                تسجيل الدخول
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('loginButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+
+        <!-- نسيت كلمة المرور -->
+
+        <div class="account-link-row">
+
+            <button
+                type="button"
+                class="text-link"
+                id="forgotPasswordButton"
+                onclick="showView('forgotView')">
+
+                نسيت كلمة المرور؟
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('forgotPasswordButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+
+        <div class="back-row">
+
+            <button
+                type="button"
+                class="back-button"
+                id="backSignupButton"
+                onclick="showView('signupView')">
+
+                الرجوع إلى إنشاء حساب
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('backSignupButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         نسيت كلمة المرور
+    ========================================== -->
+
+    <section
+        class="view"
+        id="forgotView">
+
+
+        <div class="title-row">
+
+            <h1 id="forgotTitle">
+                إعادة تعيين كلمة المرور
+            </h1>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('forgotTitle')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div class="verification-info">
+
+            <span id="forgotInfo">
+
+                أدخل بريدك الإلكتروني لإرسال رمز التحقق.
+
+            </span>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('forgotInfo')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div class="field">
+
+            <div class="field-label">
+
+                <span
+                    class="label-text"
+                    id="forgotEmailLabel">
+                    البريد الإلكتروني أو رقم الهاتف
+                </span>
+
+                <button
+                    type="button"
+                    class="sound-button"
+                    onclick="speakById('forgotEmailLabel')">
+                    🔊
+                </button>
+
+            </div>
+
+            <input
+                type="text"
+                id="forgotEmail"
+                autocomplete="username">
+
+        </div>
+
+
+        <div
+            class="message error"
+            id="forgotError">
+        </div>
+
+
+        <div class="main-action-row">
+
+            <button
+                type="button"
+                class="main-button"
+                id="sendCodeButton"
+                onclick="requestResetCode()">
+
+                إرسال رمز التحقق
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('sendCodeButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div class="back-row">
+
+            <button
+                type="button"
+                class="back-button"
+                id="backLoginButton"
+                onclick="showView('loginView')">
+
+                الرجوع إلى تسجيل الدخول
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('backLoginButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         التحقق
+    ========================================== -->
+
+    <section
+        class="view"
+        id="verificationView">
+
+
+        <div class="title-row">
+
+            <h1 id="verificationTitle">
+                التحقق من البريد الإلكتروني
+            </h1>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('verificationTitle')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div class="verification-info">
+
+            <span id="verificationInfo">
+
+                أدخل رمز التحقق المكوّن
+                من 6 أرقام المرسل إلى بريدك الإلكتروني.
+
+            </span>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('verificationInfo')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div class="field">
+
+            <div class="field-label">
+
+                <span
+                    class="label-text"
+                    id="verificationCodeLabel">
+                    رمز التحقق
+                </span>
+
+                <button
+                    type="button"
+                    class="sound-button"
+                    onclick="speakById('verificationCodeLabel')">
+                    🔊
+                </button>
+
+            </div>
+
+
+            <input
+                class="code-input"
+                type="text"
+                inputmode="numeric"
+                maxlength="6"
+                id="verificationCode"
+                autocomplete="one-time-code"
+                oninput="
+                    this.value =
+                    this.value
+                    .replace(/\D/g,'')
+                    .slice(0,6)
+                ">
+
+        </div>
+
+
+        <div
+            class="message error"
+            id="verificationError">
+        </div>
+
+
+        <div class="main-action-row">
+
+            <button
+                type="button"
+                class="main-button"
+                id="verifyButton"
+                onclick="verifyCode()">
+
+                تحقق
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('verifyButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div class="account-link-row">
+
+            <button
+                type="button"
+                class="text-link"
+                id="resendCodeButton"
+                onclick="resendCode()">
+
+                إعادة إرسال الرمز
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('resendCodeButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================================
+         كلمة مرور جديدة
+    ========================================== -->
+
+    <section
+        class="view"
+        id="resetPasswordView">
+
+
+        <div class="title-row">
+
+            <h1 id="resetTitle">
+                إنشاء كلمة مرور جديدة
+            </h1>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('resetTitle')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <div class="field full">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="newPasswordLabel">
+                        كلمة المرور الجديدة
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('newPasswordLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    autocomplete="new-password">
+
+            </div>
+
+
+
+            <div class="field full">
+
+                <div class="field-label">
+
+                    <span
+                        class="label-text"
+                        id="confirmNewPasswordLabel">
+                        تأكيد كلمة المرور الجديدة
+                    </span>
+
+                    <button
+                        type="button"
+                        class="sound-button"
+                        onclick="speakById('confirmNewPasswordLabel')">
+                        🔊
+                    </button>
+
+                </div>
+
+                <input
+                    type="password"
+                    id="confirmNewPassword"
+                    autocomplete="new-password">
+
+            </div>
+
+
+        </div>
+
+
+        <div class="password-note-row">
+
+            <div
+                class="password-note"
+                id="resetPasswordNote">
+
+                يجب أن تحتوي كلمة المرور
+                على 8 أحرف على الأقل،
+                ورقم ورمز خاص.
+
+            </div>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('resetPasswordNote')">
+                🔊
+            </button>
+
+        </div>
+
+
+        <div
+            class="message error"
+            id="resetError">
+        </div>
+
+
+        <div class="main-action-row">
+
+            <button
+                type="button"
+                class="main-button"
+                id="changePasswordButton"
+                onclick="changePassword()">
+
+                تغيير كلمة المرور
+
+            </button>
+
+            <button
+                type="button"
+                class="sound-button"
+                onclick="speakById('changePasswordButton')">
+                🔊
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   اللغات
+========================================================= */
+
+const speechLanguages = {
+
+    ar: "ar-SA",
+    en: "en-US",
+    ur: "ur-PK",
+
+};
+
+
+/*
+   نقرأ اللغة التي اختارها المستخدم
+   من الصفحة الرئيسية.
+*/
+
+function getCurrentLanguage() {
+
+    return (
+        localStorage.getItem("selectedLanguage") ||
+        localStorage.getItem("language") ||
+        "ar"
+    );
+}
+
+
+/* =========================================================
+   الترجمات
+========================================================= */
+
+const translations = {
+
+
+/* العربية */
+
+ar: {
+
+    signupTitle:
+        "إنشاء حساب",
+
+    username:
+        "اسم المستخدم",
+
+    email:
+        "البريد الإلكتروني",
+
+    confirmEmail:
+        "تأكيد البريد الإلكتروني",
+
+    phone:
+        "رقم الهاتف",
+
+    emailOrPhone:
+        "البريد الإلكتروني أو رقم الهاتف",
+
+
+    emailNotice:
+        "أدخلي بريدًا إلكترونيًا صحيحًا ثم أكّديه في الحقل التالي.",
+
+    birthDate:
+        "تاريخ الميلاد",
+
+    gender:
+        "الجنس",
+
+    male:
+        "ذكر",
+
+    female:
+        "أنثى",
+
+    password:
+        "كلمة المرور",
+
+    confirmPassword:
+        "تأكيد كلمة المرور",
+
+    passwordNote:
+        "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل، ورقم واحد، ورمز خاص واحد على الأقل.",
+
+    createAccount:
+        "إنشاء حساب",
+
+    alreadyAccount:
+        "لديك حساب بالفعل؟",
+
+    login:
+        "تسجيل الدخول",
+
+    forgotPassword:
+        "نسيت كلمة المرور؟",
+
+    backSignup:
+        "الرجوع إلى إنشاء حساب",
+
+    forgotTitle:
+        "إعادة تعيين كلمة المرور",
+
+    forgotInfo:
+        "أدخل بريدك الإلكتروني لإرسال رمز التحقق.",
+
+    sendCode:
+        "إرسال رمز التحقق",
+
+    backLogin:
+        "الرجوع إلى تسجيل الدخول",
+
+    verificationTitle:
+        "التحقق من وسيلة التواصل",
+
+    verificationInfo:
+        "أدخل رمز التحقق المرسل إلى بريدك الإلكتروني.",
+
+    verificationCode:
+        "رمز التحقق",
+
+    verify:
+        "تحقق",
+
+    resendCode:
+        "إعادة إرسال الرمز",
+
+    resetTitle:
+        "إنشاء كلمة مرور جديدة",
+
+    newPassword:
+        "كلمة المرور الجديدة",
+
+    confirmNewPassword:
+        "تأكيد كلمة المرور الجديدة",
+
+    changePassword:
+        "تغيير كلمة المرور",
+
+    requiredFields:
+        "يرجى تعبئة جميع الحقول المطلوبة.",
+
+    emailRequired:
+        "يرجى إدخال بريد إلكتروني أو رقم جوال صحيح.",
+
+    invalidEmail:
+        "يرجى إدخال بريد إلكتروني أو رقم جوال صحيح.",
+
+    emailMismatch:
+        "البريدان الإلكترونيان غير متطابقين.",
+
+    phoneInvalid:
+        "يرجى إدخال رقم هاتف صحيح.",
+
+
+    selectGender:
+        "يرجى اختيار الجنس.",
+
+    passwordError:
+        "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل، ورقم ورمز خاص.",
+
+    passwordMismatch:
+        "كلمتا المرور غير متطابقتين.",
+
+    codeSixDigits:
+        "يرجى إدخال رمز تحقق صحيح مكوّن من 6 أرقام.",
+
+    backendNeeded:
+        "هذه الخطوة تحتاج إلى ربط الموقع بالخادم أولًا.",
+
+    passwordChanged:
+        "تم تغيير كلمة المرور بنجاح."
+},
+
+
+/* English */
+
+en: {
+
+    signupTitle:
+        "Create Account",
+
+    username:
+        "Username",
+
+    email:
+        "Email Address",
+
+    confirmEmail:
+        "Confirm Email Address",
+
+    phone:
+        "Phone Number",
+
+    emailOrPhone:
+        "Email Address or Phone Number",
+
+
+    emailNotice:
+        "Enter a valid email address, then confirm it in the next field.",
+
+    birthDate:
+        "Date of Birth",
+
+    gender:
+        "Gender",
+
+    male:
+        "Male",
+
+    female:
+        "Female",
+
+    password:
+        "Password",
+
+    confirmPassword:
+        "Confirm Password",
+
+    passwordNote:
+        "The password must contain at least 8 characters, one number, and one special character.",
+
+    createAccount:
+        "Create Account",
+
+    alreadyAccount:
+        "Already have an account?",
+
+    login:
+        "Log In",
+
+    forgotPassword:
+        "Forgot your password?",
+
+    backSignup:
+        "Back to Create Account",
+
+    forgotTitle:
+        "Reset Password",
+
+    forgotInfo:
+        "Enter your email address to receive the verification code.",
+
+    sendCode:
+        "Send Verification Code",
+
+    backLogin:
+        "Back to Log In",
+
+    verificationTitle:
+        "Verify Contact Method",
+
+    verificationInfo:
+        "Enter the verification code sent to your email address.",
+
+    verificationCode:
+        "Verification Code",
+
+    verify:
+        "Verify",
+
+    resendCode:
+        "Resend Code",
+
+    resetTitle:
+        "Create New Password",
+
+    newPassword:
+        "New Password",
+
+    confirmNewPassword:
+        "Confirm New Password",
+
+    changePassword:
+        "Change Password",
+
+    requiredFields:
+        "Please complete all required fields.",
+
+    emailRequired:
+        "Please enter a valid email address or phone number.",
+
+    invalidEmail:
+        "Please enter a valid email address or phone number.",
+
+    emailMismatch:
+        "The email addresses do not match.",
+
+    phoneInvalid:
+        "Please enter a valid phone number.",
+
+
+    selectGender:
+        "Please select a gender.",
+
+    passwordError:
+        "The password must contain at least 8 characters, one number, and one special character.",
+
+    passwordMismatch:
+        "The passwords do not match.",
+
+    codeSixDigits:
+        "Please enter a valid 6-digit verification code.",
+
+    backendNeeded:
+        "This action requires connecting the website to a server first.",
+
+    passwordChanged:
+        "Your password has been changed successfully."
+},
+
+
+/* اردو */
+
+ur: {
+
+    signupTitle:
+        "اکاؤنٹ بنائیں",
+
+    username:
+        "صارف کا نام",
+
+    email:
+        "ای میل",
+
+    confirmEmail:
+        "ای میل کی تصدیق",
+
+    phone:
+        "فون نمبر",
+
+    emailOrPhone:
+        "ای میل یا فون نمبر",
+
+
+    emailNotice:
+        "درست ای میل درج کریں، پھر اگلے خانے میں اس کی تصدیق کریں۔",
+
+    birthDate:
+        "تاریخ پیدائش",
+
+    gender:
+        "جنس",
+
+    male:
+        "مرد",
+
+    female:
+        "عورت",
+
+    password:
+        "پاس ورڈ",
+
+    confirmPassword:
+        "پاس ورڈ کی تصدیق",
+
+    passwordNote:
+        "پاس ورڈ میں کم از کم 8 حروف، ایک عدد اور ایک خاص علامت ہونی چاہیے۔",
+
+    createAccount:
+        "اکاؤنٹ بنائیں",
+
+    alreadyAccount:
+        "کیا آپ کا پہلے سے اکاؤنٹ ہے؟",
+
+    login:
+        "لاگ اِن",
+
+    forgotPassword:
+        "پاس ورڈ بھول گئے؟",
+
+    backSignup:
+        "اکاؤنٹ بنانے پر واپس جائیں",
+
+    forgotTitle:
+        "پاس ورڈ دوبارہ ترتیب دیں",
+
+    forgotInfo:
+        "تصدیقی کوڈ حاصل کرنے کے لیے اپنا ای میل درج کریں۔",
+
+    sendCode:
+        "تصدیقی کوڈ بھیجیں",
+
+    backLogin:
+        "لاگ اِن پر واپس جائیں",
+
+    verificationTitle:
+        "رابطے کی تصدیق",
+
+    verificationInfo:
+        "آپ کے ای میل پر بھیجا گیا تصدیقی کوڈ درج کریں۔",
+
+    verificationCode:
+        "تصدیقی کوڈ",
+
+    verify:
+        "تصدیق کریں",
+
+    resendCode:
+        "کوڈ دوبارہ بھیجیں",
+
+    resetTitle:
+        "نیا پاس ورڈ بنائیں",
+
+    newPassword:
+        "نیا پاس ورڈ",
+
+    confirmNewPassword:
+        "نئے پاس ورڈ کی تصدیق",
+
+    changePassword:
+        "پاس ورڈ تبدیل کریں",
+
+    requiredFields:
+        "براہ کرم تمام مطلوبہ خانے پُر کریں۔",
+
+    emailRequired:
+        "درست ای میل یا فون نمبر درج کریں۔",
+
+    invalidEmail:
+        "درست ای میل یا فون نمبر درج کریں۔",
+
+    emailMismatch:
+        "دونوں ای میل پتے ایک جیسے نہیں ہیں۔",
+
+    phoneInvalid:
+        "درست فون نمبر درج کریں۔",
+
+
+    selectGender:
+        "براہ کرم جنس منتخب کریں۔",
+
+    passwordError:
+        "پاس ورڈ میں کم از کم 8 حروف، ایک عدد اور ایک خاص علامت ہونی چاہیے۔",
+
+    passwordMismatch:
+        "پاس ورڈ ایک جیسے نہیں ہیں۔",
+
+    codeSixDigits:
+        "براہ کرم درست 6 ہندسوں کا تصدیقی کوڈ درج کریں۔",
+
+    backendNeeded:
+        "اس کام کے لیے پہلے ویب سائٹ کو سرور سے منسلک کرنا ہوگا۔",
+
+    passwordChanged:
+        "پاس ورڈ کامیابی سے تبدیل ہو گیا۔"
+},
+
+
+/* Indonesia */
+
+id: {
+
+    signupTitle:
+        "Buat Akun",
+
+    username:
+        "Nama Pengguna",
+
+    email:
+        "Email",
+
+    emailNotice:
+        "Masukkan alamat email yang valid dan aktif karena kode verifikasi 6 digit akan dikirim ke email ini.",
+
+    birthDate:
+        "Tanggal Lahir",
+
+    gender:
+        "Jenis Kelamin",
+
+    male:
+        "Laki-laki",
+
+    female:
+        "Perempuan",
+
+    password:
+        "Kata Sandi",
+
+    confirmPassword:
+        "Konfirmasi Kata Sandi",
+
+    passwordNote:
+        "Kata sandi harus berisi minimal 8 karakter, satu angka, dan satu simbol khusus.",
+
+    createAccount:
+        "Buat Akun",
+
+    alreadyAccount:
+        "Sudah memiliki akun?",
+
+    login:
+        "Masuk",
+
+    forgotPassword:
+        "Lupa kata sandi?",
+
+    backSignup:
+        "Kembali ke Buat Akun",
+
+    forgotTitle:
+        "Atur Ulang Kata Sandi",
+
+    forgotInfo:
+        "Masukkan email Anda untuk menerima kode verifikasi 6 digit.",
+
+    sendCode:
+        "Kirim Kode Verifikasi",
+
+    backLogin:
+        "Kembali ke Masuk",
+
+    verificationTitle:
+        "Verifikasi Email",
+
+    verificationInfo:
+        "Masukkan kode verifikasi 6 digit yang dikirim ke email Anda.",
+
+    verificationCode:
+        "Kode Verifikasi",
+
+    verify:
+        "Verifikasi",
+
+    resendCode:
+        "Kirim Ulang Kode",
+
+    resetTitle:
+        "Buat Kata Sandi Baru",
+
+    newPassword:
+        "Kata Sandi Baru",
+
+    confirmNewPassword:
+        "Konfirmasi Kata Sandi Baru",
+
+    changePassword:
+        "Ubah Kata Sandi",
+
+    requiredFields:
+        "Harap isi semua kolom yang diperlukan.",
+
+    emailRequired:
+        "Masukkan email Anda untuk menerima kode verifikasi.",
+
+    invalidEmail:
+        "Masukkan alamat email yang valid dan aktif.",
+
+    selectGender:
+        "Silakan pilih jenis kelamin.",
+
+    passwordError:
+        "Kata sandi harus berisi minimal 8 karakter, satu angka, dan satu simbol khusus.",
+
+    passwordMismatch:
+        "Kata sandi tidak sama.",
+
+    codeSixDigits:
+        "Masukkan kode verifikasi 6 digit yang valid.",
+
+    backendNeeded:
+        "Kode verifikasi akan dikirim setelah situs terhubung ke server dan layanan email.",
+
+    passwordChanged:
+        "Kata sandi berhasil diubah."
+},
+
+
+/* Türkçe */
+
+tr: {
+
+    signupTitle:
+        "Hesap Oluştur",
+
+    username:
+        "Kullanıcı Adı",
+
+    email:
+        "E-posta",
+
+    emailNotice:
+        "Lütfen geçerli ve aktif bir e-posta adresi girin. 6 haneli doğrulama kodu bu e-posta adresine gönderilecektir.",
+
+    birthDate:
+        "Doğum Tarihi",
+
+    gender:
+        "Cinsiyet",
+
+    male:
+        "Erkek",
+
+    female:
+        "Kadın",
+
+    password:
+        "Şifre",
+
+    confirmPassword:
+        "Şifreyi Onayla",
+
+    passwordNote:
+        "Şifre en az 8 karakter, bir rakam ve bir özel karakter içermelidir.",
+
+    createAccount:
+        "Hesap Oluştur",
+
+    alreadyAccount:
+        "Zaten bir hesabınız var mı?",
+
+    login:
+        "Giriş Yap",
+
+    forgotPassword:
+        "Şifrenizi mi unuttunuz?",
+
+    backSignup:
+        "Hesap Oluşturmaya Dön",
+
+    forgotTitle:
+        "Şifreyi Sıfırla",
+
+    forgotInfo:
+        "6 haneli doğrulama kodunu almak için e-posta adresinizi girin.",
+
+    sendCode:
+        "Doğrulama Kodu Gönder",
+
+    backLogin:
+        "Girişe Dön",
+
+    verificationTitle:
+        "E-posta Doğrulama",
+
+    verificationInfo:
+        "E-postanıza gönderilen 6 haneli doğrulama kodunu girin.",
+
+    verificationCode:
+        "Doğrulama Kodu",
+
+    verify:
+        "Doğrula",
+
+    resendCode:
+        "Kodu Tekrar Gönder",
+
+    resetTitle:
+        "Yeni Şifre Oluştur",
+
+    newPassword:
+        "Yeni Şifre",
+
+    confirmNewPassword:
+        "Yeni Şifreyi Onayla",
+
+    changePassword:
+        "Şifreyi Değiştir",
+
+    requiredFields:
+        "Lütfen tüm gerekli alanları doldurun.",
+
+    emailRequired:
+        "Doğrulama kodunu almak için e-posta adresinizi girin.",
+
+    invalidEmail:
+        "Lütfen geçerli ve aktif bir e-posta adresi girin.",
+
+    selectGender:
+        "Lütfen cinsiyet seçin.",
+
+    passwordError:
+        "Şifre en az 8 karakter, bir rakam ve bir özel karakter içermelidir.",
+
+    passwordMismatch:
+        "Şifreler eşleşmiyor.",
+
+    codeSixDigits:
+        "Lütfen geçerli 6 haneli doğrulama kodunu girin.",
+
+    backendNeeded:
+        "Doğrulama kodu, site sunucuya ve e-posta hizmetine bağlandıktan sonra gönderilecektir.",
+
+    passwordChanged:
+        "Şifre başarıyla değiştirildi."
+},
+
+
+/* বাংলা */
+
+bn: {
+
+    signupTitle:
+        "অ্যাকাউন্ট তৈরি করুন",
+
+    username:
+        "ব্যবহারকারীর নাম",
+
+    email:
+        "ইমেইল",
+
+    emailNotice:
+        "একটি সঠিক ও সক্রিয় ইমেইল ঠিকানা লিখুন। ৬ সংখ্যার যাচাইকরণ কোড এই ইমেইলে পাঠানো হবে।",
+
+    birthDate:
+        "জন্ম তারিখ",
+
+    gender:
+        "লিঙ্গ",
+
+    male:
+        "পুরুষ",
+
+    female:
+        "নারী",
+
+    password:
+        "পাসওয়ার্ড",
+
+    confirmPassword:
+        "পাসওয়ার্ড নিশ্চিত করুন",
+
+    passwordNote:
+        "পাসওয়ার্ডে কমপক্ষে ৮টি অক্ষর, একটি সংখ্যা এবং একটি বিশেষ চিহ্ন থাকতে হবে।",
+
+    createAccount:
+        "অ্যাকাউন্ট তৈরি করুন",
+
+    alreadyAccount:
+        "আগে থেকেই অ্যাকাউন্ট আছে?",
+
+    login:
+        "লগ ইন",
+
+    forgotPassword:
+        "পাসওয়ার্ড ভুলে গেছেন?",
+
+    backSignup:
+        "অ্যাকাউন্ট তৈরিতে ফিরে যান",
+
+    forgotTitle:
+        "পাসওয়ার্ড পুনরায় সেট করুন",
+
+    forgotInfo:
+        "৬ সংখ্যার যাচাইকরণ কোড পেতে আপনার ইমেইল লিখুন।",
+
+    sendCode:
+        "যাচাইকরণ কোড পাঠান",
+
+    backLogin:
+        "লগ ইন-এ ফিরে যান",
+
+    verificationTitle:
+        "ইমেইল যাচাইকরণ",
+
+    verificationInfo:
+        "আপনার ইমেইলে পাঠানো ৬ সংখ্যার যাচাইকরণ কোড লিখুন।",
+
+    verificationCode:
+        "যাচাইকরণ কোড",
+
+    verify:
+        "যাচাই করুন",
+
+    resendCode:
+        "কোড আবার পাঠান",
+
+    resetTitle:
+        "নতুন পাসওয়ার্ড তৈরি করুন",
+
+    newPassword:
+        "নতুন পাসওয়ার্ড",
+
+    confirmNewPassword:
+        "নতুন পাসওয়ার্ড নিশ্চিত করুন",
+
+    changePassword:
+        "পাসওয়ার্ড পরিবর্তন করুন",
+
+    requiredFields:
+        "সব প্রয়োজনীয় ঘর পূরণ করুন।",
+
+    emailRequired:
+        "যাচাইকরণ কোড পেতে আপনার ইমেইল লিখুন।",
+
+    invalidEmail:
+        "একটি সঠিক ও সক্রিয় ইমেইল ঠিকানা লিখুন।",
+
+    selectGender:
+        "লিঙ্গ নির্বাচন করুন।",
+
+    passwordError:
+        "পাসওয়ার্ডে কমপক্ষে ৮টি অক্ষর, একটি সংখ্যা এবং একটি বিশেষ চিহ্ন থাকতে হবে।",
+
+    passwordMismatch:
+        "পাসওয়ার্ড দুটি মিলছে না।",
+
+    codeSixDigits:
+        "সঠিক ৬ সংখ্যার যাচাইকরণ কোড লিখুন।",
+
+    backendNeeded:
+        "ওয়েবসাইট সার্ভার ও ইমেইল সেবার সাথে যুক্ত হলে যাচাইকরণ কোড পাঠানো হবে।",
+
+    passwordChanged:
+        "পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।"
+}
+
+};
+
+
+/* =========================================================
+   الترجمة الحالية
+========================================================= */
+
+function tr(key) {
+
+    const lang =
+        getCurrentLanguage();
+
+    const current =
+        translations[lang] ||
+        translations.ar;
+
+    return (
+        current[key] ||
+        translations.ar[key] ||
+        key
+    );
+}
+
+
+/* =========================================================
+   وضع النص
+========================================================= */
+
+function setText(id, key) {
+
+    const element =
+        document.getElementById(id);
+
+    if (element) {
+
+        element.textContent =
+            tr(key);
+    }
+}
+
+
+/* =========================================================
+   Placeholder
+========================================================= */
+
+function setPlaceholder(id, key) {
+
+    const element =
+        document.getElementById(id);
+
+    if (element) {
+
+        element.placeholder =
+            tr(key);
+    }
+}
+
+
+/* =========================================================
+   تطبيق اللغة على الصفحة كاملة
+========================================================= */
+
+function applyPageLanguage() {
+
+    const lang =
+        getCurrentLanguage();
+
+
+    /* اتجاه الصفحة */
+
+    if (
+        lang === "ar" ||
+        lang === "ur"
+    ) {
+
+        document.documentElement.dir =
+            "rtl";
+    }
+
+    else {
+
+        document.documentElement.dir =
+            "ltr";
+    }
+
+
+    document.documentElement.lang =
+        lang;
+
+
+    /* إنشاء الحساب */
+
+    setText(
+        "signupTitle",
+        "signupTitle"
+    );
+
+    setText(
+        "usernameLabel",
+        "username"
+    );
+
+    setText(
+        "emailLabel",
+        "email"
+    );
+
+    setText("confirmEmailLabel", "confirmEmail");
+    setText("phoneLabel", "phone");
+
+    setText(
+        "emailNotice",
+        "emailNotice"
+    );
+
+    setText(
+        "birthDateLabel",
+        "birthDate"
+    );
+
+    setText(
+        "genderLabel",
+        "gender"
+    );
+
+    setText(
+        "maleText",
+        "male"
+    );
+
+    setText(
+        "femaleText",
+        "female"
+    );
+
+    setText(
+        "signupPasswordLabel",
+        "password"
+    );
+
+    setText(
+        "confirmPasswordLabel",
+        "confirmPassword"
+    );
+
+    setText(
+        "passwordNote",
+        "passwordNote"
+    );
+
+    setText(
+        "createAccountButton",
+        "createAccount"
+    );
+
+    setText(
+        "alreadyAccountText",
+        "alreadyAccount"
+    );
+
+    setText(
+        "goLoginButton",
+        "login"
+    );
+
+
+    /* تسجيل الدخول */
+
+    setText(
+        "loginTitle",
+        "login"
+    );
+
+    setText(
+        "loginEmailLabel",
+        "emailOrPhone"
+    );
+
+    setText(
+        "loginPasswordLabel",
+        "password"
+    );
+
+    setText(
+        "loginButton",
+        "login"
+    );
+
+    setText(
+        "forgotPasswordButton",
+        "forgotPassword"
+    );
+
+    setText(
+        "backSignupButton",
+        "backSignup"
+    );
+
+
+    /* نسيت كلمة المرور */
+
+    setText(
+        "forgotTitle",
+        "forgotTitle"
+    );
+
+    setText(
+        "forgotInfo",
+        "forgotInfo"
+    );
+
+    setText(
+        "forgotEmailLabel",
+        "emailOrPhone"
+    );
+
+    setText(
+        "sendCodeButton",
+        "sendCode"
+    );
+
+    setText(
+        "backLoginButton",
+        "backLogin"
+    );
+
+
+    /* التحقق */
+
+    setText(
+        "verificationTitle",
+        "verificationTitle"
+    );
+
+    setText(
+        "verificationInfo",
+        "verificationInfo"
+    );
+
+    setText(
+        "verificationCodeLabel",
+        "verificationCode"
+    );
+
+    setText(
+        "verifyButton",
+        "verify"
+    );
+
+    setText(
+        "resendCodeButton",
+        "resendCode"
+    );
+
+
+    /* تغيير كلمة المرور */
+
+    setText(
+        "resetTitle",
+        "resetTitle"
+    );
+
+    setText(
+        "newPasswordLabel",
+        "newPassword"
+    );
+
+    setText(
+        "confirmNewPasswordLabel",
+        "confirmNewPassword"
+    );
+
+    setText(
+        "resetPasswordNote",
+        "passwordNote"
+    );
+
+    setText(
+        "changePasswordButton",
+        "changePassword"
+    );
+
+
+    /* Placeholders */
+
+    setPlaceholder(
+        "signupUsername",
+        "username"
+    );
+
+    setPlaceholder(
+        "signupEmail",
+        "email"
+    );
+
+    setPlaceholder("confirmEmail", "confirmEmail");
+    setPlaceholder("signupPhone", "phone");
+
+    setPlaceholder(
+        "signupPassword",
+        "password"
+    );
+
+    setPlaceholder(
+        "confirmPassword",
+        "confirmPassword"
+    );
+
+    setPlaceholder(
+        "loginEmail",
+        "emailOrPhone"
+    );
+
+    setPlaceholder(
+        "loginPassword",
+        "password"
+    );
+
+    setPlaceholder(
+        "forgotEmail",
+        "emailOrPhone"
+    );
+
+    setPlaceholder(
+        "verificationCode",
+        "verificationCode"
+    );
+
+    setPlaceholder(
+        "newPassword",
+        "newPassword"
+    );
+
+    setPlaceholder(
+        "confirmNewPassword",
+        "confirmNewPassword"
+    );
+}
+
+
+/* =========================================================
+   الصوت
+========================================================= */
+
+function speakById(id) {
+
+    const element =
+        document.getElementById(id);
+
+    if (!element) {
+        return;
+    }
+
+
+    const text =
+        (
+            element.textContent ||
+            element.value ||
+            element.placeholder ||
+            ""
+        ).trim();
+
+
+    speakTextLocal(text);
+}
+
+
+function speakTextLocal(text) {
+
+    if (!text) {
+        return;
+    }
+
+
+    if (
+        !("speechSynthesis" in window)
+    ) {
+
+        return;
+    }
+
+
+    window.speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+
+    const lang =
+        getCurrentLanguage();
+
+
+    speech.lang =
+        speechLanguages[lang] ||
+        "ar-SA";
+
+
+    speech.rate =
+        0.9 * accountSetting("tts_speed", [0.25, 0.5, 1, 1.5, 2], 1);
+
+
+    window.speechSynthesis.speak(
+        speech
+    );
+}
+
+
+/* =========================================================
+   تغيير الواجهة
+========================================================= */
+
+function showView(viewId) {
+
+    document
+        .querySelectorAll(".view")
+        .forEach(
+            function(view) {
+
+                view.classList.remove(
+                    "active"
+                );
+            }
+        );
+
+
+    const selected =
+        document.getElementById(
+            viewId
+        );
+
+
+    if (selected) {
+
+        selected.classList.add(
+            "active"
+        );
+    }
+
+
+    hideAllMessages();
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* =========================================================
+   التحقق من الإيميل
+========================================================= */
+
+function isValidEmail(email) {
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        .test(email);
+}
+
+
+/* =========================================================
+   التحقق من كلمة المرور
+========================================================= */
+
+function isValidPhone(phone) {
+    const digits = phone.replace(/\D/g, "");
+    return digits.length >= 8 && digits.length <= 15;
+}
+
+function isValidEmailOrPhone(value) {
+    return isValidEmail(value) || isValidPhone(value);
+}
+
+
+function isValidPassword(password) {
+
+    const hasLength =
+        password.length >= 8;
+
+    const hasNumber =
+        /\d/.test(password);
+
+    const hasSymbol =
+        /[^A-Za-z0-9]/.test(password);
+
+
+    return (
+        hasLength &&
+        hasNumber &&
+        hasSymbol
+    );
+}
+
+
+/* =========================================================
+   رسائل الخطأ
+========================================================= */
+
+function showError(id, message) {
+
+    const box =
+        document.getElementById(id);
+
+
+    if (!box) {
+        return;
+    }
+
+
+    box.textContent =
+        message;
+
+
+    box.style.display =
+        "block";
+
+
+    speakTextLocal(
+        message
+    );
+}
+
+
+function hideAllMessages() {
+
+    document
+        .querySelectorAll(".message")
+        .forEach(
+            function(box) {
+
+                box.style.display =
+                    "none";
+            }
+        );
+}
+
+
+/* =========================================================
+   بيانات التحقق المؤقتة
+========================================================= */
+
+let verificationPurpose =
+    "";
+
+let pendingEmail =
+    "";
+
+
+/* =========================================================
+   إنشاء الحساب
+========================================================= */
+
+function createAccount() {
+
+    hideAllMessages();
+
+
+    const username =
+        document
+        .getElementById(
+            "signupUsername"
+        )
+        .value
+        .trim();
+
+
+    const email =
+        document
+        .getElementById(
+            "signupEmail"
+        )
+        .value
+        .trim();
+
+
+    const confirmEmail =
+        document.getElementById("confirmEmail").value.trim();
+
+    const phone =
+        document.getElementById("signupPhone").value.trim();
+
+    const birthDate =
+        document
+        .getElementById(
+            "birthDate"
+        )
+        .value;
+
+
+    const gender =
+        document.querySelector(
+            'input[name="gender"]:checked'
+        );
+
+
+    const password =
+        document
+        .getElementById(
+            "signupPassword"
+        )
+        .value;
+
+
+    const confirmPassword =
+        document
+        .getElementById(
+            "confirmPassword"
+        )
+        .value;
+
+
+    /* اسم المستخدم */
+
+    if (username === "") {
+
+        showError(
+            "signupError",
+            tr("requiredFields")
+        );
+
+        return;
+    }
+
+
+    /* الإيميل مهم */
+
+    if (email === "") {
+
+        showError(
+            "signupError",
+            tr("emailRequired")
+        );
+
+        return;
+    }
+
+
+    /* التأكد من صيغة الإيميل */
+
+    if (!isValidEmail(email)) {
+
+        showError(
+            "signupError",
+            tr("invalidEmail")
+        );
+
+        return;
+    }
+
+
+    if (email !== confirmEmail) {
+        showError("signupError", tr("emailMismatch"));
+        return;
+    }
+
+    if (!isValidPhone(phone)) {
+        showError("signupError", tr("phoneInvalid"));
+        return;
+    }
+
+    /* تاريخ الميلاد */
+
+    if (birthDate === "") {
+
+        showError(
+            "signupError",
+            tr("requiredFields")
+        );
+
+        return;
+    }
+
+
+    /* الجنس */
+
+    if (!gender) {
+
+        showError(
+            "signupError",
+            tr("selectGender")
+        );
+
+        return;
+    }
+
+
+    /* كلمة المرور */
+
+    if (
+        password === "" ||
+        confirmPassword === ""
+    ) {
+
+        showError(
+            "signupError",
+            tr("requiredFields")
+        );
+
+        return;
+    }
+
+
+    if (
+        !isValidPassword(
+            password
+        )
+    ) {
+
+        showError(
+            "signupError",
+            tr("passwordError")
+        );
+
+        return;
+    }
+
+
+    if (
+        password !==
+        confirmPassword
+    ) {
+
+        showError(
+            "signupError",
+            tr("passwordMismatch")
+        );
+
+        return;
+    }
+
+
+    /*
+       نحفظ اسم المستخدم فقط مؤقتاً.
+
+       لا نحفظ كلمة المرور
+       في localStorage.
+    */
+
+    localStorage.setItem(
+        "username",
+        username
+    );
+
+
+    /*
+       لا نحذف اللغة المختارة.
+       لذلك ستستمر اللغةV
+       في جميع الصفحات.
+    */
+
+
+    pendingEmail = email;
+
+    /* لا يوجد رمز تحقق عند إنشاء الحساب.
+       إنشاء الحساب الفعلي يحتاج ربط الخادم. */
+fetch("api/register.php", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    full_name: username,
+    email: email,
+    phone: phone,
+    password: password
+  })
+})
+.then(async (response) => {
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Registration failed");
+  }
+
+  alert("تم إنشاء الحساب بنجاح");
+})
+.catch((error) => {
+  console.error(error);
+  alert("تعذر إنشاء الحساب: " + error.message);
+});
+}
+
+
+/* =========================================================
+   تسجيل الدخول
+========================================================= */
+
+function loginAccount() {
+
+    hideAllMessages();
+
+
+    const email =
+        document.getElementById("loginEmail").value.trim();
+
+
+    const password =
+        document
+        .getElementById(
+            "loginPassword"
+        )
+        .value;
+
+
+    if (email === "") {
+
+        showError(
+            "loginError",
+            tr("emailRequired")
+        );
+
+        return;
+    }
+
+
+    if (!isValidEmailOrPhone(email)) {
+
+        showError(
+            "loginError",
+            tr("invalidEmail")
+        );
+
+        return;
+    }
+
+
+    if (password === "") {
+
+        showError(
+            "loginError",
+            tr("requiredFields")
+        );
+
+        return;
+    }
+
+
+    /* تسجيل الدخول لا يطلب رمز تحقق.
+       التحقق من بيانات الحساب يتم عبر الخادم بعد ربطه. */
+
+fetch("api/login.php", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    email: email,
+    password: password
+  })
+})
+.then(async (response) => {
+  const data = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.message || "Login failed");
+  }
+
+  alert("تم التحقق من بيانات تسجيل الدخول بنجاح");
+window.location.href = "index.html";
+})
+.catch((error) => {
+  console.error(error);
+  showError("loginError", "البريد الإلكتروني أو رقم الهاتف أو كلمة المرور غير صحيحة");
+});
+}
+
+
+/* =========================================================
+   نسيت كلمة المرور
+========================================================= */
+
+async function callAuthApi(fileName, payload) {
+    const response = await fetch(`api/${fileName}`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) {
+        const error = new Error(result.error || "server_error");
+        error.code = result.error || "server_error";
+        throw error;
+    }
+    return result;
+}
+
+function resetApiErrorMessage(code) {
+    const lang = getCurrentLanguage();
+    const messages = {
+        ar: { please_wait: "انتظري دقيقة قبل طلب رمز جديد.", too_many_requests: "وصلتِ إلى حد الطلبات المؤقت. حاولي مرة أخرى لاحقًا.", invalid_or_expired_code: "الرمز غير صحيح أو انتهت صلاحيته. تحققي منه أو اطلبي رمزًا جديدًا.", verification_required: "انتهت جلسة التحقق. اطلبي رمزًا جديدًا.", invalid_email: "أدخلي بريدًا إلكترونيًا صحيحًا.", default: "تعذر إكمال الطلب الآن. تحققي من إعدادات الخادم وحاولي مجددًا." },
+        en: { please_wait: "Please wait one minute before requesting another code.", too_many_requests: "Too many requests. Please try again later.", invalid_or_expired_code: "The code is incorrect or expired. Check it or request a new one.", verification_required: "Your verification session expired. Request a new code.", invalid_email: "Enter a valid email address.", default: "The request could not be completed. Check the server setup and try again." },
+        ur: { please_wait: "نیا کوڈ مانگنے سے پہلے ایک منٹ انتظار کریں۔", too_many_requests: "بہت زیادہ درخواستیں ہیں۔ کچھ دیر بعد دوبارہ کوشش کریں۔", invalid_or_expired_code: "کوڈ غلط ہے یا اس کی میعاد ختم ہو گئی ہے۔ دوبارہ کوشش کریں یا نیا کوڈ مانگیں۔", verification_required: "تصدیق کا وقت ختم ہو گیا ہے۔ نیا کوڈ مانگیں۔", invalid_email: "درست ای میل درج کریں۔", default: "درخواست مکمل نہیں ہو سکی۔ سرور کی ترتیبات چیک کریں اور دوبارہ کوشش کریں۔" },
+        id: { please_wait: "Tunggu satu menit sebelum meminta kode baru.", too_many_requests: "Terlalu banyak permintaan. Coba lagi nanti.", invalid_or_expired_code: "Kode salah atau sudah kedaluwarsa. Periksa atau minta kode baru.", verification_required: "Sesi verifikasi berakhir. Minta kode baru.", invalid_email: "Masukkan alamat email yang valid.", default: "Permintaan gagal. Periksa pengaturan server lalu coba lagi." },
+        tr: { please_wait: "Yeni kod istemeden önce bir dakika bekleyin.", too_many_requests: "Çok fazla istek gönderildi. Daha sonra tekrar deneyin.", invalid_or_expired_code: "Kod yanlış veya süresi dolmuş. Kontrol edin ya da yeni kod isteyin.", verification_required: "Doğrulama süresi doldu. Yeni kod isteyin.", invalid_email: "Geçerli bir e-posta adresi girin.", default: "İstek tamamlanamadı. Sunucu ayarlarını kontrol edip tekrar deneyin." },
+        bn: { please_wait: "নতুন কোড চাওয়ার আগে এক মিনিট অপেক্ষা করুন।", too_many_requests: "অনেকবার অনুরোধ করা হয়েছে। পরে আবার চেষ্টা করুন।", invalid_or_expired_code: "কোডটি ভুল বা মেয়াদ শেষ। যাচাই করুন অথবা নতুন কোড চান।", verification_required: "যাচাইয়ের সময় শেষ হয়েছে। নতুন কোড চান।", invalid_email: "সঠিক ইমেল ঠিকানা লিখুন।", default: "অনুরোধটি সম্পন্ন হয়নি। সার্ভার সেটিংস দেখে আবার চেষ্টা করুন।" }
+    };
+    const language = messages[lang] || messages.ar;
+    return language[code] || language.default;
+}
+async function requestResetCode() {
+    hideAllMessages();
+    const email = document.getElementById("forgotEmail").value.trim();
+    if (!isValidEmail(email)) {
+        showError("forgotError", tr("invalidEmail"));
+        return;
+    }
+    pendingEmail = email;
+    verificationPurpose = "reset";
+    try {
+        await callAuthApi("request-reset.php", { email });
+        document.getElementById("verificationCode").value = "";
+        showView("verificationView");
+    } catch (error) {
+        showError("forgotError", resetApiErrorMessage(error.code));
+    }
+}
+
+
+/* =========================================================
+   التحقق من الكود
+========================================================= */
+
+async function verifyCode() {
+    hideAllMessages();
+    const code = document.getElementById("verificationCode").value.trim();
+    if (!/^\d{6}$/.test(code)) {
+        showError("verificationError", tr("codeSixDigits"));
+        return;
+    }
+    if (verificationPurpose !== "reset" || !pendingEmail) {
+        showError("verificationError", resetApiErrorMessage("verification_required"));
+        return;
+    }
+    try {
+        await callAuthApi("verify-reset-code.php", { email: pendingEmail, code });
+        showView("resetPasswordView");
+    } catch (error) {
+        showError("verificationError", resetApiErrorMessage(error.code));
+    }
+}
+
+
+/* =========================================================
+   إعادة إرسال الكود
+========================================================= */
+
+async function resendCode() {
+    hideAllMessages();
+    if (!pendingEmail) {
+        showError("verificationError", resetApiErrorMessage("verification_required"));
+        return;
+    }
+    try {
+        await callAuthApi("request-reset.php", { email: pendingEmail });
+        document.getElementById("verificationCode").value = "";
+    } catch (error) {
+        showError("verificationError", resetApiErrorMessage(error.code));
+    }
+}
+
+
+/* =========================================================
+   تغيير كلمة المرور
+========================================================= */
+
+async function changePassword() {
+    hideAllMessages();
+    const password = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmNewPassword").value;
+    if (password === "" || confirmPassword === "") {
+        showError("resetError", tr("requiredFields"));
+        return;
+    }
+    if (!isValidPassword(password)) {
+        showError("resetError", tr("passwordError"));
+        return;
+    }
+    if (password !== confirmPassword) {
+        showError("resetError", tr("passwordMismatch"));
+        return;
+    }
+    try {
+        await callAuthApi("reset-password.php", { password });
+        document.getElementById("newPassword").value = "";
+        document.getElementById("confirmNewPassword").value = "";
+        pendingEmail = "";
+        verificationPurpose = "";
+        alert(tr("passwordChanged"));
+        showView("loginView");
+    } catch (error) {
+        showError("resetError", resetApiErrorMessage(error.code));
+    }
+}
+
+
+/* =========================================================
+   عند فتح الصفحة
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        /*
+           يأخذ نفس اللغة
+           التي اختارها المستخدم
+           من الصفحة الرئيسية.
+        */
+
+        applyPageLanguage();
+
+    }
+);
+
+
+/* إعدادات الصوت والخط المشتركة بين صفحات الموقع */
+function accountSetting(key, allowed, fallback) {
+    const raw = localStorage.getItem(key);
+    const value = raw === null ? fallback : Number(raw);
+    return allowed.includes(value) ? value : fallback;
+}
+
+function initAccountTools() {
+    const lang = getCurrentLanguage();
+    const labels = {
+        ar: ["سرعة الصوت", "حجم الخط", "رجوع"],
+        en: ["Voice speed", "Font size", "Back"],
+        ur: ["آواز کی رفتار", "خط کا سائز", "واپس"]
+    }[lang] || ["سرعة الصوت", "حجم الخط", "رجوع"];
+    const speeds = [0.25, 0.5, 1, 1.5, 2];
+    const sizes = [0, 10, 20, 30, 40, 50, 60];
+    const menus = document.querySelectorAll(".account-menu");
+    const back = document.getElementById("accountBack");
+    back.textContent = lang === "en" ? "←" : "→";
+    back.setAttribute("aria-label", labels[2]);
+    back.onclick = function() {
+        const active = document.querySelector(".view.active");
+        const previous = {
+            loginView: "signupView",
+            forgotView: "loginView",
+            verificationView: "forgotView",
+            resetPasswordView: "loginView"
+        };
+        if (active && previous[active.id]) {
+            showView(previous[active.id]);
+        } else {
+            window.location.href = "index.html";
+        }
+    };
+
+    function numberLabel(value, percent) {
+        const locale = { ar: "ar-SA", en: "en-US", ur: "ur-PK-u-nu-arabext" }[lang] || "ar-SA";
+        return new Intl.NumberFormat(locale, percent ? {
+            style: "percent"
+        } : { maximumFractionDigits: 2 }).format(percent ? value / 100 : value);
+    }
+
+    function render() {
+        const font = accountSetting("app_font_size", sizes, 0);
+        document.documentElement.style.setProperty("--app-font-scale", String(1 + font / 100));
+        document.documentElement.dataset.largeAccountFont = String(font >= 30);
+        renderMenu("Speed", "tts_speed", speeds, 1, labels[0], false);
+        renderMenu("Font", "app_font_size", sizes, 0, labels[1], true);
+    }
+
+    function renderMenu(name, key, values, fallback, label, percent) {
+        const selected = accountSetting(key, values, fallback);
+        const summary = document.getElementById("account" + name + "Label");
+        const list = document.getElementById("account" + name + "List");
+        const menu = document.getElementById("account" + name + "Menu");
+        summary.textContent = label + " " + numberLabel(selected, percent) + " ▾";
+        list.replaceChildren();
+        values.forEach(function(value) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = numberLabel(value, percent);
+            button.setAttribute("aria-pressed", String(value === selected));
+            button.onclick = function() {
+                localStorage.setItem(key, String(value));
+                menu.open = false;
+                render();
+                summary.focus();
+            };
+            list.appendChild(button);
+        });
+    }
+
+    menus.forEach(function(menu) {
+        menu.addEventListener("toggle", function() {
+            if (menu.open) {
+                menus.forEach(function(other) {
+                    if (other !== menu) other.open = false;
+                });
+            }
+        });
+    });
+    document.addEventListener("click", function(event) {
+        menus.forEach(function(menu) {
+            if (!menu.contains(event.target)) menu.open = false;
+        });
+    });
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            menus.forEach(function(menu) { menu.open = false; });
+        }
+    });
+    render();
+}
+
+document.addEventListener("DOMContentLoaded", initAccountTools);
+
+</script>
+
+
+</body>
+</html>
+
+
+
+
+
+
+
