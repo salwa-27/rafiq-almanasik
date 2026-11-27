@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1
--- Generation Time: 27 نوفمبر 2026 الساعة 14:29
--- إصدار الخادم: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- مضيف: localhost:3306
+-- وقت الجيل: 27 نوفمبر 2026 الساعة 18:18
+-- إصدار الخادم: 12.3.4-MariaDB-log
+-- نسخة PHP: 8.4.28
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `rafiq_al_manasik`
+-- قاعدة بيانات: `rafiqalmanasik_manasik`
 --
 
 -- --------------------------------------------------------
@@ -401,21 +401,21 @@ CREATE TABLE `verification_codes` (
 --
 
 --
--- Indexes for table `counter_activity_log`
+-- فهارس للجدول `counter_activity_log`
 --
 ALTER TABLE `counter_activity_log`
   ADD PRIMARY KEY (`id`),
   ADD KEY `session_id` (`session_id`);
 
 --
--- Indexes for table `counter_definitions`
+-- فهارس للجدول `counter_definitions`
 --
 ALTER TABLE `counter_definitions`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `code` (`code`);
 
 --
--- Indexes for table `counter_sessions`
+-- فهارس للجدول `counter_sessions`
 --
 ALTER TABLE `counter_sessions`
   ADD PRIMARY KEY (`id`),
@@ -423,7 +423,7 @@ ALTER TABLE `counter_sessions`
   ADD KEY `counter_id` (`counter_id`);
 
 --
--- Indexes for table `counter_translations`
+-- فهارس للجدول `counter_translations`
 --
 ALTER TABLE `counter_translations`
   ADD PRIMARY KEY (`id`),
@@ -431,68 +431,68 @@ ALTER TABLE `counter_translations`
   ADD KEY `language_id` (`language_id`);
 
 --
--- Indexes for table `hajj_route_points`
+-- فهارس للجدول `hajj_route_points`
 --
 ALTER TABLE `hajj_route_points`
   ADD PRIMARY KEY (`id`),
   ADD KEY `hajj_type_id` (`hajj_type_id`);
 
 --
--- Indexes for table `hajj_types`
+-- فهارس للجدول `hajj_types`
 --
 ALTER TABLE `hajj_types`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `code` (`code`);
 
 --
--- Indexes for table `hajj_type_steps`
+-- فهارس للجدول `hajj_type_steps`
 --
 ALTER TABLE `hajj_type_steps`
   ADD PRIMARY KEY (`id`),
   ADD KEY `hajj_type_id` (`hajj_type_id`);
 
 --
--- Indexes for table `ihram_shops`
+-- فهارس للجدول `ihram_shops`
 --
 ALTER TABLE `ihram_shops`
   ADD PRIMARY KEY (`id`),
   ADD KEY `miqat_id` (`miqat_id`);
 
 --
--- Indexes for table `languages`
+-- فهارس للجدول `languages`
 --
 ALTER TABLE `languages`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `code` (`code`);
 
 --
--- Indexes for table `miqats`
+-- فهارس للجدول `miqats`
 --
 ALTER TABLE `miqats`
   ADD PRIMARY KEY (`id`);
 
 --
--- Indexes for table `password_reset_codes`
+-- فهارس للجدول `password_reset_codes`
 --
 ALTER TABLE `password_reset_codes`
   ADD PRIMARY KEY (`user_id`);
 
 --
--- Indexes for table `password_reset_requests`
+-- فهارس للجدول `password_reset_requests`
 --
 ALTER TABLE `password_reset_requests`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_ip_created` (`ip_hash`,`created_at`);
 
 --
--- Indexes for table `rituals`
+-- فهارس للجدول `rituals`
 --
 ALTER TABLE `rituals`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `code` (`code`);
 
 --
--- Indexes for table `sign_translation_requests`
+-- فهارس للجدول `sign_translation_requests`
 --
 ALTER TABLE `sign_translation_requests`
   ADD PRIMARY KEY (`id`),
@@ -501,21 +501,21 @@ ALTER TABLE `sign_translation_requests`
   ADD KEY `target_language_id` (`target_language_id`);
 
 --
--- Indexes for table `steps`
+-- فهارس للجدول `steps`
 --
 ALTER TABLE `steps`
   ADD PRIMARY KEY (`id`),
   ADD KEY `ritual_id` (`ritual_id`);
 
 --
--- Indexes for table `step_locations`
+-- فهارس للجدول `step_locations`
 --
 ALTER TABLE `step_locations`
   ADD PRIMARY KEY (`id`),
   ADD KEY `step_id` (`step_id`);
 
 --
--- Indexes for table `step_translations`
+-- فهارس للجدول `step_translations`
 --
 ALTER TABLE `step_translations`
   ADD PRIMARY KEY (`id`),
@@ -523,14 +523,14 @@ ALTER TABLE `step_translations`
   ADD KEY `language_id` (`language_id`);
 
 --
--- Indexes for table `supplications`
+-- فهارس للجدول `supplications`
 --
 ALTER TABLE `supplications`
   ADD PRIMARY KEY (`id`),
   ADD KEY `ritual_id` (`ritual_id`);
 
 --
--- Indexes for table `supplication_media`
+-- فهارس للجدول `supplication_media`
 --
 ALTER TABLE `supplication_media`
   ADD PRIMARY KEY (`id`),
@@ -538,7 +538,7 @@ ALTER TABLE `supplication_media`
   ADD KEY `language_id` (`language_id`);
 
 --
--- Indexes for table `supplication_translations`
+-- فهارس للجدول `supplication_translations`
 --
 ALTER TABLE `supplication_translations`
   ADD PRIMARY KEY (`id`),
@@ -546,7 +546,7 @@ ALTER TABLE `supplication_translations`
   ADD KEY `language_id` (`language_id`);
 
 --
--- Indexes for table `users`
+-- فهارس للجدول `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
@@ -555,7 +555,7 @@ ALTER TABLE `users`
   ADD KEY `preferred_language_id` (`preferred_language_id`);
 
 --
--- Indexes for table `user_counter_settings`
+-- فهارس للجدول `user_counter_settings`
 --
 ALTER TABLE `user_counter_settings`
   ADD PRIMARY KEY (`id`),
@@ -563,7 +563,7 @@ ALTER TABLE `user_counter_settings`
   ADD KEY `counter_id` (`counter_id`);
 
 --
--- Indexes for table `user_counter_values`
+-- فهارس للجدول `user_counter_values`
 --
 ALTER TABLE `user_counter_values`
   ADD PRIMARY KEY (`id`),
@@ -571,7 +571,7 @@ ALTER TABLE `user_counter_values`
   ADD KEY `counter_id` (`counter_id`);
 
 --
--- Indexes for table `user_progress`
+-- فهارس للجدول `user_progress`
 --
 ALTER TABLE `user_progress`
   ADD PRIMARY KEY (`id`),
@@ -579,7 +579,7 @@ ALTER TABLE `user_progress`
   ADD KEY `step_id` (`step_id`);
 
 --
--- Indexes for table `verification_codes`
+-- فهارس للجدول `verification_codes`
 --
 ALTER TABLE `verification_codes`
   ADD PRIMARY KEY (`id`),
@@ -734,7 +734,7 @@ ALTER TABLE `verification_codes`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- قيود الجداول المُلقاة.
+-- القيود المفروضة على الجداول الملقاة
 --
 
 --
